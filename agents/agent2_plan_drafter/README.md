@@ -1,4 +1,4 @@
-# Agent 2 - ATHAR / NAJDA AI
+# Agent 2 - ATHAR 
 
 Identification des causes pour l'inclusion scolaire (élèves 7-15 ans).
 
