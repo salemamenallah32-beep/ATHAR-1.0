@@ -2,7 +2,6 @@ ATHAR — AI-Powered Early Support Intelligence System
 Hackathon Dauphine Tunis 2026 · AI for Inclusion · EY × UNDP
 
 ATHAR is an early-support intelligence system designed to help schools detect possible signs of disengagement, investigate support needs, coordinate personalized interventions, and monitor progress. It supports qualified professionals; it does not diagnose students or make sensitive decisions autonomously.
-
 Table of Contents
 - Overview
 - Problem
@@ -31,7 +30,6 @@ A student may gradually disengage from school due to repeated absences, declinin
 
 ATHAR addresses the challenge:
 How can fragmented educational signals be transformed into explainable, personalized, and human-supervised support?
-
 Solution
 1. Screen educational indicators for possible risk signals.
 2. Create or update a pseudonymous case.
@@ -88,7 +86,7 @@ Data sources
 - Targeted questionnaires approved for distribution.
 Processing pipeline
 Ingestion → Validation → Pseudonymization → Feature Engineering
-          → ML Screening → Case Workflow → Agent Processing
+→ ML Screening → Case Workflow → Agent Processing
 The backend is organized around relational entities such as students (with identity separation), events, cases, signals, questionnaires, factors, cause analyses, plans, actions, resources, matches, progress reports, users, human validations, and audit logs.
 Human-in-the-Loop
 Checkpoint	Purpose
@@ -132,7 +130,6 @@ ATHAR/
 │   └── test_schemas.py
 └── README.md
 This tree reflects modules currently known from the repository context. Update it when the actual tree changes.
-
 Technology Stack
 Layer	Technology / approach
 Backend API	Python, FastAPI
@@ -153,13 +150,13 @@ Prerequisites
 - Python environment compatible with project dependencies
 - Gemini API key to run Agent 3
 - PowerShell or a compatible shell
-Clone the repository:
-git clone https://github.com/noh-rgb/ATHAR.git
-cd ATHAR
+  Clone the repository:
+  git clone https://github.com/noh-rgb/ATHAR.git
+  cd ATHAR
 Agent 3 virtual environment
 cd agent3_support_planner
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+..venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 Create agent3_support_planner/.env:
@@ -181,7 +178,7 @@ Tests use fictitious cases/resources and cover full, partial, and no-match outco
 Running the Backend
 cd athar-backend
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+..venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 Install dependencies from the dependency file present in this directory (e.g. requirements.txt, if provided):
 pip install -r requirements.txt
@@ -190,7 +187,7 @@ uvicorn app.main:app --reload
 API docs (default local server):
 - Swagger UI: http://127.0.0.1:8000/docs
 - ReDoc: http://127.0.0.1:8000/redoc
-Confirm the backend's dependency filename and environment configuration from the backend directory before setting up a clean machine.
+  Confirm the backend's dependency filename and environment configuration from the backend directory before setting up a clean machine.
 Tests
 Agent tests from repository root:
 python agent3_support_planner/test_schemas.py
@@ -226,7 +223,7 @@ Architecture / integration scope
 - Full LangGraph orchestration across screening, questionnaires, agents, resource matching, reviews, and follow-up.
 - Integration of the screening model, agents, backend, and user interface.
 - Operational deployment and evaluation on real, appropriately governed data.
-Update this section as integration progresses. Claim a feature is implemented only when it is present in the repository and verified through a test or working demo.
+  Update this section as integration progresses. Claim a feature is implemented only when it is present in the repository and verified through a test or working demo.
 Team
 ATHAR is developed by a team of six for Hackathon Dauphine Tunis 2026 — AI for Inclusion.
 Team member	Responsibility
