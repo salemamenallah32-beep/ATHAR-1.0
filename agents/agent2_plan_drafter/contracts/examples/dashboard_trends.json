@@ -1,0 +1,30 @@
+{
+  "group_by": "campus",
+  "k_min": 5,
+  "groups": [
+    {
+      "group": "Tunis",
+      "students": 20,
+      "cases": 3,
+      "by_support_class": {
+        "learning": 1,
+        "accessibility": 1,
+        "attendance_access": 1
+      },
+      "validated_factor_classes": {
+        "accessibility": 1,
+        "learning": 1
+      }
+    },
+    {
+      "group": "Ariana",
+      "students": 10,
+      "cases": 1,
+      "by_support_class": {
+        "social_wellbeing": 1,
+        "attendance_access": 1
+      },
+      "validated_factor_classes": {}
+    }
+  ]
+}

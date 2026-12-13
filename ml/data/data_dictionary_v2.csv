@@ -1,0 +1,15 @@
+column(s),role,meaning,operational_source
+"snapshot_id, student_pseudo_id",id,Identifiants pseudonymes. Jamais utilisés comme features,-
+school_id,group,Groupe pour le split sans fuite (par école) ; pas une feature,students.school_id
+snapshot_date,meta,Fin de la fenêtre de 12 semaines,-
+"grade_level, area_type",feature,"Contexte. Aucun champ genre, revenu, handicap ou santé (équité, vie privée)",students / schools
+"absence_rate_12w, absence_rate_4w, absence_slope_weekly",feature,Assiduité : niveau et tendance,attendance_records
+"max_consecutive_absences, unjustified_ratio, late_rate_4w, monday_friday_absence_share",feature,"Qualité du motif d'absence, retards, motif lundi/vendredi",attendance_records
+"score_mean_recent4, score_mean_prev8, score_delta, score_slope, score_std",feature,Niveau et évolution des notes (/20),grade_records
+"reading_mean, math_mean, reading_delta, math_delta, subject_gap",feature,Performance par matière,grade_records
+"missing_assessments_ratio, incomplete_exercises_rate, participation_drop",feature,"Engagement (participation_drop : baisse de participation notée par l'enseignant, 0-1)",grade_records / teacher input
+"n_observations_30d, complaint_count_30d, previous_cases",feature,Volume de notes du personnel / signalements antérieurs,observations / cases
+"kw_reading_difficulty, kw_transport, kw_family_hardship, kw_peer_conflict_or_withdrawal, kw_anxiety_or_low_mood, kw_irritability_or_aggression",feature,"Comptes de mentions thématiques dans des notes anonymisées (NOUVEAU : kw_family_hardship, kw_anxiety_or_low_mood, kw_irritability_or_aggression, participation_drop)",observations.body_scrubbed
+label_abnormal,target (étage 1),1 = au moins une catégorie validée par un humain autorisé ; 0 = normal,dérivé
+"label_learning_disorder, label_psychological, label_critical_social",target (étage 2),"Multi-label, entraîné uniquement sur les élèves anormaux. Signaux de vigilance, PAS des diagnostics",human_decisions + feedback_labels
+label_source,meta,'synthetic' maintenant ; 'human_validated' pour de vraies données,feedback_labels.source

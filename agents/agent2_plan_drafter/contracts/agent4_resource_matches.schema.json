@@ -1,0 +1,107 @@
+{
+  "$defs": {
+    "MatchIn": {
+      "additionalProperties": false,
+      "properties": {
+        "action_id": {
+          "title": "Action Id",
+          "type": "integer"
+        },
+        "resource_id": {
+          "title": "Resource Id",
+          "type": "integer"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "justification": {
+          "title": "Justification",
+          "type": "string"
+        },
+        "access_conditions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Access Conditions"
+        }
+      },
+      "required": [
+        "action_id",
+        "resource_id",
+        "score",
+        "justification"
+      ],
+      "title": "MatchIn",
+      "type": "object"
+    },
+    "UnmetNeedIn": {
+      "additionalProperties": false,
+      "properties": {
+        "action_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Id"
+        },
+        "need": {
+          "title": "Need",
+          "type": "string"
+        },
+        "reason": {
+          "default": "no validated resource",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "need"
+      ],
+      "title": "UnmetNeedIn",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Sortie Agent 4, phase 6. POST /plans/{plan_id}/matches",
+  "properties": {
+    "matches": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/MatchIn"
+      },
+      "title": "Matches",
+      "type": "array"
+    },
+    "unmet_needs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/UnmetNeedIn"
+      },
+      "title": "Unmet Needs",
+      "type": "array"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "model_version"
+  ],
+  "title": "ResourceMatchesIn",
+  "type": "object"
+}

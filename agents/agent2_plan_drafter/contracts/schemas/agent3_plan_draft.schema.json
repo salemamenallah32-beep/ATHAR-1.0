@@ -1,0 +1,161 @@
+{
+  "$defs": {
+    "ActionIn": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "support_class": {
+          "$ref": "#/$defs/SupportClass"
+        },
+        "owner_role": {
+          "$ref": "#/$defs/Role"
+        },
+        "owner_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Personne responsable (humaine)",
+          "title": "Owner Name"
+        },
+        "due_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Due Date"
+        },
+        "indicator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Indicateur mesurable, ex. 'taux d'absence lundi/vendredi'",
+          "title": "Indicator"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "examples": [
+            "< 10 % sur 4 semaines"
+          ],
+          "title": "Target"
+        },
+        "expected_outcome": {
+          "default": "",
+          "title": "Expected Outcome",
+          "type": "string"
+        },
+        "factor_ids": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Factor Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "support_class",
+        "owner_role"
+      ],
+      "title": "ActionIn",
+      "type": "object"
+    },
+    "Role": {
+      "enum": [
+        "admin",
+        "case_manager",
+        "teacher",
+        "support_staff",
+        "authorized_reviewer",
+        "follow_up_staff",
+        "leadership",
+        "family",
+        "student",
+        "agent"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "SupportClass": {
+      "description": "Les 4 classes de besoin (Agent 1, multi-label).",
+      "enum": [
+        "learning",
+        "attendance_access",
+        "social_wellbeing",
+        "accessibility"
+      ],
+      "title": "SupportClass",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Sortie Agent 3, phase 5. POST /cases/{case_id}/plans (nouvelle version à chaque appel)",
+  "properties": {
+    "objectives": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Objectives",
+      "type": "array"
+    },
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/ActionIn"
+      },
+      "minItems": 1,
+      "title": "Actions",
+      "type": "array"
+    },
+    "summary": {
+      "default": "",
+      "title": "Summary",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "objectives",
+    "actions",
+    "model_version"
+  ],
+  "title": "PlanDraftIn",
+  "type": "object"
+}

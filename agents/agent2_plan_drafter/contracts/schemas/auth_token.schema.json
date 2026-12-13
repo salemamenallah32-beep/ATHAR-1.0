@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "Role": {
+      "enum": [
+        "admin",
+        "case_manager",
+        "teacher",
+        "support_staff",
+        "authorized_reviewer",
+        "follow_up_staff",
+        "leadership",
+        "family",
+        "student",
+        "agent"
+      ],
+      "title": "Role",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "access_token": {
+      "title": "Access Token",
+      "type": "string"
+    },
+    "token_type": {
+      "default": "bearer",
+      "title": "Token Type",
+      "type": "string"
+    },
+    "expires_in": {
+      "description": "Secondes",
+      "title": "Expires In",
+      "type": "integer"
+    },
+    "user_id": {
+      "title": "User Id",
+      "type": "string"
+    },
+    "role": {
+      "$ref": "#/$defs/Role"
+    },
+    "display_name": {
+      "title": "Display Name",
+      "type": "string"
+    },
+    "student_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Student Id"
+    },
+    "home": {
+      "description": "Page d'accueil à ouvrir pour ce rôle (orientation)",
+      "title": "Home",
+      "type": "string"
+    }
+  },
+  "required": [
+    "access_token",
+    "expires_in",
+    "user_id",
+    "role",
+    "display_name",
+    "home"
+  ],
+  "title": "TokenOut",
+  "type": "object"
+}

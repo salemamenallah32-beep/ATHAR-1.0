@@ -1,0 +1,4 @@
+pydantic>=2.7
+# Agent 3 LLM path (optional: without GEMINI_API_KEY the deterministic planner is used)
+google-genai>=1.0
+python-dotenv>=1.0

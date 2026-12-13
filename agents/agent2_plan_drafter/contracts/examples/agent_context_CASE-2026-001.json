@@ -1,0 +1,219 @@
+{
+  "case_id": "CASE-2026-001",
+  "student_id": "STU-0001",
+  "grade": "L1 Gestion",
+  "campus": "Tunis",
+  "language": "fr",
+  "consents": {
+    "academic_records": true,
+    "surveys": true,
+    "family_contact": true
+  },
+  "status": "new_case",
+  "events": [
+    {
+      "type": "grade",
+      "id": 1,
+      "subject": "Comptabilité",
+      "source": "import_csv",
+      "date": "2026-09-29",
+      "value": 10.5,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.739837Z"
+    },
+    {
+      "type": "grade",
+      "id": 2,
+      "subject": "Algorithmique",
+      "source": "import_csv",
+      "date": "2026-10-13",
+      "value": 8.8,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740037Z"
+    },
+    {
+      "type": "grade",
+      "id": 3,
+      "subject": "Mathématiques",
+      "source": "import_csv",
+      "date": "2026-10-27",
+      "value": 9.6,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740117Z"
+    },
+    {
+      "type": "absence",
+      "id": 4,
+      "subject": null,
+      "source": "import_csv",
+      "date": "2026-11-03",
+      "value": 1.0,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740183Z"
+    },
+    {
+      "type": "absence",
+      "id": 5,
+      "subject": null,
+      "source": "import_csv",
+      "date": "2026-11-04",
+      "value": 1.0,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740244Z"
+    },
+    {
+      "type": "absence",
+      "id": 6,
+      "subject": null,
+      "source": "import_csv",
+      "date": "2026-11-07",
+      "value": 1.0,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740301Z"
+    },
+    {
+      "type": "teacher_observation",
+      "id": 268,
+      "subject": null,
+      "source": "teacher:T-07",
+      "date": "2026-11-08",
+      "value": null,
+      "student_id": "STU-0001",
+      "text": "Semble fatigué en début de semaine, arrive souvent en retard le lundi.",
+      "created_at": "2026-12-12T15:52:26.756504Z"
+    },
+    {
+      "type": "grade",
+      "id": 8,
+      "subject": "Anglais",
+      "source": "import_csv",
+      "date": "2026-11-10",
+      "value": 8.6,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740410Z"
+    },
+    {
+      "type": "absence",
+      "id": 7,
+      "subject": null,
+      "source": "import_csv",
+      "date": "2026-11-11",
+      "value": 1.0,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740353Z"
+    },
+    {
+      "type": "absence",
+      "id": 9,
+      "subject": null,
+      "source": "import_csv",
+      "date": "2026-11-14",
+      "value": 1.0,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740468Z"
+    },
+    {
+      "type": "absence",
+      "id": 10,
+      "subject": null,
+      "source": "import_csv",
+      "date": "2026-11-21",
+      "value": 1.0,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740531Z"
+    },
+    {
+      "type": "grade",
+      "id": 12,
+      "subject": "Économie",
+      "source": "import_csv",
+      "date": "2026-11-24",
+      "value": 8.3,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740639Z"
+    },
+    {
+      "type": "absence",
+      "id": 11,
+      "subject": null,
+      "source": "import_csv",
+      "date": "2026-11-25",
+      "value": 1.0,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740584Z"
+    },
+    {
+      "type": "absence",
+      "id": 13,
+      "subject": null,
+      "source": "import_csv",
+      "date": "2026-11-28",
+      "value": 1.0,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740692Z"
+    },
+    {
+      "type": "absence",
+      "id": 14,
+      "subject": null,
+      "source": "import_csv",
+      "date": "2026-12-05",
+      "value": 1.0,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740745Z"
+    },
+    {
+      "type": "grade",
+      "id": 16,
+      "subject": "Comptabilité",
+      "source": "import_csv",
+      "date": "2026-12-08",
+      "value": 10.9,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740849Z"
+    },
+    {
+      "type": "absence",
+      "id": 15,
+      "subject": null,
+      "source": "import_csv",
+      "date": "2026-12-09",
+      "value": 1.0,
+      "student_id": "STU-0001",
+      "text": null,
+      "created_at": "2026-12-12T15:52:26.740796Z"
+    },
+    {
+      "type": "staff_report",
+      "id": 274,
+      "subject": null,
+      "source": "agent1",
+      "date": "2026-12-12",
+      "value": null,
+      "student_id": "STU-0001",
+      "text": "Hausse des absences du lundi et du vendredi depuis 6 semaines",
+      "created_at": "2026-12-12T15:52:26.934168Z"
+    }
+  ],
+  "signals": [],
+  "classification": [],
+  "questionnaires": [],
+  "factors": [],
+  "current_plan": null,
+  "progress_reports": []
+}

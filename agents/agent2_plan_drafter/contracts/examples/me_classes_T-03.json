@@ -1,0 +1,24 @@
+{
+  "actions": [
+    {
+      "id": 1,
+      "description": "",
+      "owner_role": "teacher",
+      "due_date": "2026-12-19",
+      "target": "100 % des cours sur 4 semaines",
+      "factor_ids": [
+        1
+      ],
+      "updated_at": "2026-12-12T15:52:27.268721Z",
+      "support_class": "accessibility",
+      "plan_id": 1,
+      "title": "Placement au premier rang et supports imprimés agrandis",
+      "owner_name": "T-03",
+      "indicator": "Supports agrandis fournis à chaque cours",
+      "expected_outcome": "L'étudiant lit les supports sans gêne",
+      "status": "in_progress",
+      "case_id": "CASE-2026-002"
+    }
+  ],
+  "questionnaires": []
+}

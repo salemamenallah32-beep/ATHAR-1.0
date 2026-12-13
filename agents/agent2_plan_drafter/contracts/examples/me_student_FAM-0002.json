@@ -1,0 +1,49 @@
+{
+  "student": {
+    "id": "STU-0002",
+    "language": "ar",
+    "created_at": "2026-12-12T15:52:26.651812Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Gestion",
+    "campus": "Tunis"
+  },
+  "cases": [
+    {
+      "id": "CASE-2026-002",
+      "status": "active",
+      "opened": "2026-11-18T09:00:00+00:00"
+    }
+  ],
+  "approved_plans": [
+    {
+      "case_id": "CASE-2026-002",
+      "objectives": [
+        "Rendre les supports de cours lisibles",
+        "Remonter la moyenne à l'écrit au-dessus de 10"
+      ],
+      "approved_at": "2026-12-12T15:52:27.255395+00:00",
+      "actions": [
+        {
+          "title": "Placement au premier rang et supports imprimés agrandis",
+          "status": "in_progress",
+          "due_date": "2026-12-19"
+        },
+        {
+          "title": "Orientation vers une consultation visuelle",
+          "status": "not_started",
+          "due_date": "2026-12-26"
+        },
+        {
+          "title": "Tutorat écrit 2 fois par semaine",
+          "status": "not_started",
+          "due_date": "2027-01-11"
+        }
+      ]
+    }
+  ],
+  "questionnaires_to_answer": []
+}

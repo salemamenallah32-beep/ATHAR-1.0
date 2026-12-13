@@ -1,0 +1,120 @@
+[
+  {
+    "support_classes": [],
+    "student_id": "STU-0001",
+    "status": "new_case",
+    "missing_information": [],
+    "summary": "",
+    "opening_source": "agent1",
+    "survey_rounds": 0,
+    "updated_at": "2026-12-12T15:52:26.936434Z",
+    "closure_reason": null,
+    "priority": "medium",
+    "id": "CASE-2026-001",
+    "classification": [],
+    "needs_investigation": false,
+    "opening_reason": "Hausse des absences du lundi et du vendredi depuis 6 semaines",
+    "owner": "CM-01",
+    "created_at": "2026-12-11T09:00:00Z",
+    "closed_at": null
+  },
+  {
+    "support_classes": [
+      "learning",
+      "accessibility"
+    ],
+    "student_id": "STU-0002",
+    "status": "active",
+    "missing_information": [
+      "Avis de l'étudiant",
+      "Conditions en classe"
+    ],
+    "summary": "Baisse à l'écrit, oral bon, gêne visuelle signalée.",
+    "opening_source": "agent1",
+    "survey_rounds": 1,
+    "updated_at": "2026-12-12T15:52:27.256886Z",
+    "closure_reason": null,
+    "priority": "medium",
+    "id": "CASE-2026-002",
+    "classification": [
+      {
+        "support_class": "learning",
+        "confidence": 0.81,
+        "justification": "Chute continue à l'écrit uniquement"
+      },
+      {
+        "support_class": "accessibility",
+        "confidence": 0.62,
+        "justification": "Source autorisée : service médical"
+      }
+    ],
+    "needs_investigation": true,
+    "opening_reason": "Baisse régulière des notes à l'écrit",
+    "owner": "CM-01",
+    "created_at": "2026-11-18T09:00:00Z",
+    "closed_at": null
+  },
+  {
+    "support_classes": [
+      "social_wellbeing",
+      "attendance_access"
+    ],
+    "student_id": "STU-0003",
+    "status": "cause_analysis_pending",
+    "missing_information": [
+      "Situation financière",
+      "Horaires de travail"
+    ],
+    "summary": "",
+    "opening_source": "staff:student_life",
+    "survey_rounds": 1,
+    "updated_at": "2026-12-12T15:52:27.593618Z",
+    "closure_reason": null,
+    "priority": "high",
+    "id": "CASE-2026-003",
+    "classification": [
+      {
+        "support_class": "social_wellbeing",
+        "confidence": 0.71,
+        "justification": "Demande sur les frais"
+      },
+      {
+        "support_class": "attendance_access",
+        "confidence": 0.66,
+        "justification": "Absences en hausse"
+      }
+    ],
+    "needs_investigation": true,
+    "opening_reason": "Demande famille sur les frais + devoirs en retard",
+    "owner": "CM-02",
+    "created_at": "2026-11-30T09:00:00Z",
+    "closed_at": null
+  },
+  {
+    "support_classes": [
+      "attendance_access"
+    ],
+    "student_id": "STU-0004",
+    "status": "closed",
+    "missing_information": [],
+    "summary": "",
+    "opening_source": "agent1",
+    "survey_rounds": 0,
+    "updated_at": "2026-12-12T15:52:27.631402Z",
+    "closure_reason": "Absence justifiée par certificat médical : fausse alerte",
+    "priority": "low",
+    "id": "CASE-2026-004",
+    "classification": [
+      {
+        "support_class": "attendance_access",
+        "confidence": 0.41,
+        "justification": "Absence courte"
+      }
+    ],
+    "needs_investigation": true,
+    "opening_reason": "3 jours d'absence consécutifs",
+    "owner": "CM-01",
+    "created_at": "2026-12-06T09:00:00Z",
+    "closed_at": "2026-12-12T15:52:27.631377Z"
+  }
+]

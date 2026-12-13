@@ -1,0 +1,21 @@
+{
+  "additionalProperties": false,
+  "description": "POST /auth/login",
+  "properties": {
+    "email": {
+      "title": "Email",
+      "type": "string"
+    },
+    "password": {
+      "minLength": 1,
+      "title": "Password",
+      "type": "string"
+    }
+  },
+  "required": [
+    "email",
+    "password"
+  ],
+  "title": "LoginIn",
+  "type": "object"
+}

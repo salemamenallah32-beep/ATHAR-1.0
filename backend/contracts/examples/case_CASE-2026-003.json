@@ -1,0 +1,226 @@
+{
+  "support_classes": [
+    "social_wellbeing",
+    "attendance_access"
+  ],
+  "student_id": "STU-0003",
+  "status": "cause_analysis_pending",
+  "missing_information": [
+    "Situation financière",
+    "Horaires de travail"
+  ],
+  "summary": "",
+  "opening_source": "staff:student_life",
+  "survey_rounds": 1,
+  "updated_at": "2026-12-12T15:52:27.593618Z",
+  "closure_reason": null,
+  "priority": "high",
+  "id": "CASE-2026-003",
+  "classification": [
+    {
+      "support_class": "social_wellbeing",
+      "confidence": 0.71,
+      "justification": "Demande sur les frais"
+    },
+    {
+      "support_class": "attendance_access",
+      "confidence": 0.66,
+      "justification": "Absences en hausse"
+    }
+  ],
+  "needs_investigation": true,
+  "opening_reason": "Demande famille sur les frais + devoirs en retard",
+  "owner": "CM-02",
+  "created_at": "2026-11-30T09:00:00Z",
+  "closed_at": null,
+  "student": {
+    "id": "STU-0003",
+    "language": "darja",
+    "created_at": "2026-12-12T15:52:26.651920Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Informatique",
+    "campus": "Ariana"
+  },
+  "signals": [
+    {
+      "indicator": "absence_rate",
+      "value_before": 0.04,
+      "case_id": "CASE-2026-003",
+      "support_class": "attendance_access",
+      "model_version": "agent1-xgb-0.1",
+      "description": "Absences de 4 % à 25 % depuis 5 semaines",
+      "id": 3,
+      "value_after": 0.25,
+      "sources": [
+        {
+          "kind": "event",
+          "ref_id": "absences:STU-0003",
+          "excerpt": null
+        }
+      ],
+      "created_at": "2026-12-12T15:52:27.376040Z"
+    },
+    {
+      "indicator": "grade_avg",
+      "value_before": 12.1,
+      "case_id": "CASE-2026-003",
+      "support_class": "learning",
+      "model_version": "agent1-xgb-0.1",
+      "description": "Moyenne en baisse de 3 points",
+      "id": 4,
+      "value_after": 9.0,
+      "sources": [
+        {
+          "kind": "event",
+          "ref_id": "grades:STU-0003",
+          "excerpt": null
+        }
+      ],
+      "created_at": "2026-12-12T15:52:27.376159Z"
+    }
+  ],
+  "questionnaires": [
+    {
+      "case_id": "CASE-2026-003",
+      "respondent_type": "family",
+      "purpose": "Comprendre les contraintes financières et horaires",
+      "answers": [
+        {
+          "question_id": "q1",
+          "value": "oui",
+          "dont_know": false,
+          "prefer_not_to_answer": false
+        },
+        {
+          "question_id": "q2",
+          "value": "> 20 h",
+          "dont_know": false,
+          "prefer_not_to_answer": false
+        },
+        {
+          "question_id": "q3",
+          "value": null,
+          "dont_know": false,
+          "prefer_not_to_answer": true
+        }
+      ],
+      "recipient_id": null,
+      "model_version": "agent1-llm-0.1",
+      "sent_at": "2026-12-12T15:52:27.483743Z",
+      "language": "ar",
+      "id": 2,
+      "questions": [
+        {
+          "id": "q1",
+          "text": "L'étudiant a-t-il un emploi en parallèle des cours ?",
+          "answer_type": "yes_no",
+          "options": [],
+          "allow_dont_know": true,
+          "allow_prefer_not_to_answer": true
+        },
+        {
+          "id": "q2",
+          "text": "Combien d'heures par semaine ?",
+          "answer_type": "single_choice",
+          "options": [
+            "< 10 h",
+            "10-20 h",
+            "> 20 h"
+          ],
+          "allow_dont_know": true,
+          "allow_prefer_not_to_answer": true
+        },
+        {
+          "id": "q3",
+          "text": "Une aide pour les frais d'inscription serait-elle utile ?",
+          "answer_type": "yes_no",
+          "options": [],
+          "allow_dont_know": true,
+          "allow_prefer_not_to_answer": true
+        }
+      ],
+      "respondent_label": "family",
+      "status": "answered",
+      "created_at": "2026-12-12T15:52:27.386541Z",
+      "answered_at": "2026-12-12T15:52:27.582156Z"
+    }
+  ],
+  "factors": [
+    {
+      "id": 3,
+      "description": "Travail de plus de 20 h par semaine",
+      "confidence": "high",
+      "sources": [
+        {
+          "kind": "questionnaire_answer",
+          "ref_id": "Q2:q2",
+          "excerpt": null
+        }
+      ],
+      "active": true,
+      "created_at": "2026-12-12T15:52:27.592636Z",
+      "status": "confirmed",
+      "support_class": "social_wellbeing",
+      "case_id": "CASE-2026-003",
+      "justification": "Réponse famille",
+      "validated": false,
+      "model_version": "agent2-llm-0.1"
+    },
+    {
+      "id": 4,
+      "description": "Difficulté à payer les frais",
+      "confidence": "medium",
+      "sources": [
+        {
+          "kind": "event",
+          "ref_id": "family_request:STU-0003",
+          "excerpt": null
+        }
+      ],
+      "active": true,
+      "created_at": "2026-12-12T15:52:27.593217Z",
+      "status": "hypothesis",
+      "support_class": "social_wellbeing",
+      "case_id": "CASE-2026-003",
+      "justification": "Demande d'échelonnement ; la famille a préféré ne pas répondre à q3",
+      "validated": false,
+      "model_version": "agent2-llm-0.1"
+    }
+  ],
+  "cause_analysis": {
+    "id": 2,
+    "contradictions": [],
+    "follow_up_questions": [],
+    "specialised_assessment_suggested": false,
+    "model_version": "agent2-llm-0.1",
+    "case_id": "CASE-2026-003",
+    "unknowns": [
+      "Besoin d'aide financière (non répondu)"
+    ],
+    "information_sufficient": true,
+    "summary": "",
+    "created_at": "2026-12-12T15:52:27.593553Z"
+  },
+  "plan": null,
+  "plan_versions": [],
+  "progress_reports": [],
+  "validations": [
+    {
+      "id": 4,
+      "decision": "approve",
+      "reviewer_role": "case_manager",
+      "target_id": 2,
+      "edits": {},
+      "case_id": "CASE-2026-003",
+      "reviewer_id": "CM-02",
+      "lock": 1,
+      "target_type": "questionnaire",
+      "reason": "",
+      "created_at": "2026-12-03T09:00:00Z"
+    }
+  ]
+}

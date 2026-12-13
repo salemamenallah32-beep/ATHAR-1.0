@@ -1,0 +1,108 @@
+{
+  "support_classes": [
+    "attendance_access"
+  ],
+  "student_id": "STU-0004",
+  "status": "closed",
+  "missing_information": [],
+  "summary": "",
+  "opening_source": "agent1",
+  "survey_rounds": 0,
+  "updated_at": "2026-12-12T15:52:27.631402Z",
+  "closure_reason": "Absence justifiée par certificat médical : fausse alerte",
+  "priority": "low",
+  "id": "CASE-2026-004",
+  "classification": [
+    {
+      "support_class": "attendance_access",
+      "confidence": 0.41,
+      "justification": "Absence courte"
+    }
+  ],
+  "needs_investigation": true,
+  "opening_reason": "3 jours d'absence consécutifs",
+  "owner": "CM-01",
+  "created_at": "2026-12-06T09:00:00Z",
+  "closed_at": "2026-12-12T15:52:27.631377Z",
+  "student": {
+    "id": "STU-0004",
+    "language": "fr",
+    "created_at": "2026-12-12T15:52:26.652048Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Informatique",
+    "campus": "Tunis"
+  },
+  "signals": [
+    {
+      "indicator": "consecutive_absences",
+      "value_before": null,
+      "case_id": "CASE-2026-004",
+      "support_class": "attendance_access",
+      "model_version": "agent1-xgb-0.1",
+      "description": "3 jours d'absence consécutifs",
+      "id": 5,
+      "value_after": null,
+      "sources": [
+        {
+          "kind": "event",
+          "ref_id": "absences:STU-0004",
+          "excerpt": null
+        }
+      ],
+      "created_at": "2026-12-12T15:52:27.612171Z"
+    }
+  ],
+  "questionnaires": [
+    {
+      "case_id": "CASE-2026-004",
+      "respondent_type": "teacher",
+      "purpose": "Vérifier l'absence",
+      "answers": [],
+      "recipient_id": null,
+      "model_version": "agent1-llm-0.1",
+      "sent_at": null,
+      "language": "fr",
+      "id": 3,
+      "questions": [
+        {
+          "id": "q1",
+          "text": "Avez-vous remarqué un changement ?",
+          "answer_type": "free_text",
+          "options": [],
+          "allow_dont_know": true,
+          "allow_prefer_not_to_answer": true
+        }
+      ],
+      "respondent_label": null,
+      "status": "rejected",
+      "created_at": "2026-12-12T15:52:27.622113Z",
+      "answered_at": null
+    }
+  ],
+  "factors": [],
+  "cause_analysis": null,
+  "plan": null,
+  "plan_versions": [],
+  "progress_reports": [],
+  "validations": [
+    {
+      "id": 5,
+      "decision": "reject",
+      "reviewer_role": "case_manager",
+      "target_id": 3,
+      "edits": {
+        "dismiss_case": true
+      },
+      "case_id": "CASE-2026-004",
+      "reviewer_id": "CM-01",
+      "lock": 1,
+      "target_type": "questionnaire",
+      "reason": "Absence justifiée par certificat médical : fausse alerte",
+      "created_at": "2026-12-07T09:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "access_token": "eyJ...(jeton JWT)",
+  "token_type": "bearer",
+  "expires_in": 900,
+  "user_id": "CM-01",
+  "role": "case_manager",
+  "display_name": "Case manager 1",
+  "student_id": null,
+  "home": "/cases"
+}

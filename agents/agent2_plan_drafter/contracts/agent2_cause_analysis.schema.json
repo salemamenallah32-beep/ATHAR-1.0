@@ -1,0 +1,177 @@
+{
+  "$defs": {
+    "Confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "FactorIn": {
+      "additionalProperties": false,
+      "properties": {
+        "support_class": {
+          "$ref": "#/$defs/SupportClass"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/FactorStatus"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "justification": {
+          "title": "Justification",
+          "type": "string"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "support_class",
+        "description",
+        "status",
+        "confidence",
+        "justification"
+      ],
+      "title": "FactorIn",
+      "type": "object"
+    },
+    "FactorStatus": {
+      "enum": [
+        "confirmed",
+        "hypothesis",
+        "unknown"
+      ],
+      "title": "FactorStatus",
+      "type": "string"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Toute affirmation cite sa source.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "event",
+            "questionnaire_answer",
+            "observation",
+            "record",
+            "factor",
+            "resource"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref_id": {
+          "description": "Id de l'élément cité, ex. '42' (event) ou 'Q3:q2' (réponse)",
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "excerpt": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Extrait court, sans nom propre",
+          "title": "Excerpt"
+        }
+      },
+      "required": [
+        "kind",
+        "ref_id"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "SupportClass": {
+      "description": "Les 4 classes de besoin (Agent 1, multi-label).",
+      "enum": [
+        "learning",
+        "attendance_access",
+        "social_wellbeing",
+        "accessibility"
+      ],
+      "title": "SupportClass",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Sortie Agent 2, phase 4. POST /cases/{case_id}/cause-analysis -> attend verrou 2",
+  "properties": {
+    "factors": {
+      "items": {
+        "$ref": "#/$defs/FactorIn"
+      },
+      "title": "Factors",
+      "type": "array"
+    },
+    "contradictions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Contradictions",
+      "type": "array"
+    },
+    "unknowns": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Unknowns",
+      "type": "array"
+    },
+    "information_sufficient": {
+      "default": true,
+      "title": "Information Sufficient",
+      "type": "boolean"
+    },
+    "follow_up_questions": {
+      "default": [],
+      "description": "Si insuffisant : questions renvoyées à Agent 1",
+      "items": {
+        "type": "string"
+      },
+      "title": "Follow Up Questions",
+      "type": "array"
+    },
+    "specialised_assessment_suggested": {
+      "default": false,
+      "description": "Jamais de diagnostic : seulement 'une évaluation spécialisée pourrait aider'",
+      "title": "Specialised Assessment Suggested",
+      "type": "boolean"
+    },
+    "summary": {
+      "default": "",
+      "title": "Summary",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "factors",
+    "model_version"
+  ],
+  "title": "CauseAnalysisIn",
+  "type": "object"
+}

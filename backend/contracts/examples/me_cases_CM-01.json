@@ -1,0 +1,57 @@
+[
+  {
+    "support_classes": [
+      "learning",
+      "accessibility"
+    ],
+    "student_id": "STU-0002",
+    "status": "active",
+    "missing_information": [
+      "Avis de l'étudiant",
+      "Conditions en classe"
+    ],
+    "summary": "Baisse à l'écrit, oral bon, gêne visuelle signalée.",
+    "opening_source": "agent1",
+    "survey_rounds": 1,
+    "updated_at": "2026-12-12T15:52:27.256886Z",
+    "closure_reason": null,
+    "priority": "medium",
+    "id": "CASE-2026-002",
+    "classification": [
+      {
+        "support_class": "learning",
+        "confidence": 0.81,
+        "justification": "Chute continue à l'écrit uniquement"
+      },
+      {
+        "support_class": "accessibility",
+        "confidence": 0.62,
+        "justification": "Source autorisée : service médical"
+      }
+    ],
+    "needs_investigation": true,
+    "opening_reason": "Baisse régulière des notes à l'écrit",
+    "owner": "CM-01",
+    "created_at": "2026-11-18T09:00:00Z",
+    "closed_at": null
+  },
+  {
+    "support_classes": [],
+    "student_id": "STU-0001",
+    "status": "new_case",
+    "missing_information": [],
+    "summary": "",
+    "opening_source": "agent1",
+    "survey_rounds": 0,
+    "updated_at": "2026-12-12T15:52:26.936434Z",
+    "closure_reason": null,
+    "priority": "medium",
+    "id": "CASE-2026-001",
+    "classification": [],
+    "needs_investigation": false,
+    "opening_reason": "Hausse des absences du lundi et du vendredi depuis 6 semaines",
+    "owner": "CM-01",
+    "created_at": "2026-12-11T09:00:00Z",
+    "closed_at": null
+  }
+]

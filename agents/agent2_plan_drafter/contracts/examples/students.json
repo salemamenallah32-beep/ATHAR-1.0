@@ -1,0 +1,362 @@
+[
+  {
+    "id": "STU-0001",
+    "language": "fr",
+    "created_at": "2026-12-12T15:52:26.651411Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Gestion",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0002",
+    "language": "ar",
+    "created_at": "2026-12-12T15:52:26.651812Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Gestion",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0003",
+    "language": "darja",
+    "created_at": "2026-12-12T15:52:26.651920Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Informatique",
+    "campus": "Ariana"
+  },
+  {
+    "id": "STU-0004",
+    "language": "fr",
+    "created_at": "2026-12-12T15:52:26.652048Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Informatique",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0005",
+    "language": "ar",
+    "created_at": "2026-12-12T15:52:26.652132Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": false
+    },
+    "grade": "L3 Économie",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0006",
+    "language": "darja",
+    "created_at": "2026-12-12T15:52:26.652209Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Gestion",
+    "campus": "Ariana"
+  },
+  {
+    "id": "STU-0007",
+    "language": "fr",
+    "created_at": "2026-12-12T15:52:26.652291Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Gestion",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0008",
+    "language": "ar",
+    "created_at": "2026-12-12T15:52:26.652361Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Informatique",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0009",
+    "language": "darja",
+    "created_at": "2026-12-12T15:52:26.652434Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Informatique",
+    "campus": "Ariana"
+  },
+  {
+    "id": "STU-0010",
+    "language": "fr",
+    "created_at": "2026-12-12T15:52:26.652512Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": false
+    },
+    "grade": "L3 Économie",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0011",
+    "language": "ar",
+    "created_at": "2026-12-12T15:52:26.652583Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Gestion",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0012",
+    "language": "darja",
+    "created_at": "2026-12-12T15:52:26.652652Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Gestion",
+    "campus": "Ariana"
+  },
+  {
+    "id": "STU-0013",
+    "language": "fr",
+    "created_at": "2026-12-12T15:52:26.652717Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Informatique",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0014",
+    "language": "ar",
+    "created_at": "2026-12-12T15:52:26.652790Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Informatique",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0015",
+    "language": "darja",
+    "created_at": "2026-12-12T15:52:26.652859Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": false
+    },
+    "grade": "L3 Économie",
+    "campus": "Ariana"
+  },
+  {
+    "id": "STU-0016",
+    "language": "fr",
+    "created_at": "2026-12-12T15:52:26.652927Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Gestion",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0017",
+    "language": "ar",
+    "created_at": "2026-12-12T15:52:26.653029Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Gestion",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0018",
+    "language": "darja",
+    "created_at": "2026-12-12T15:52:26.653102Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Informatique",
+    "campus": "Ariana"
+  },
+  {
+    "id": "STU-0019",
+    "language": "fr",
+    "created_at": "2026-12-12T15:52:26.653171Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Informatique",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0020",
+    "language": "ar",
+    "created_at": "2026-12-12T15:52:26.653241Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": false
+    },
+    "grade": "L3 Économie",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0021",
+    "language": "darja",
+    "created_at": "2026-12-12T15:52:26.653306Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Gestion",
+    "campus": "Ariana"
+  },
+  {
+    "id": "STU-0022",
+    "language": "fr",
+    "created_at": "2026-12-12T15:52:26.653374Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Gestion",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0023",
+    "language": "ar",
+    "created_at": "2026-12-12T15:52:26.653443Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Informatique",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0024",
+    "language": "darja",
+    "created_at": "2026-12-12T15:52:26.653517Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Informatique",
+    "campus": "Ariana"
+  },
+  {
+    "id": "STU-0025",
+    "language": "fr",
+    "created_at": "2026-12-12T15:52:26.653583Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": false
+    },
+    "grade": "L3 Économie",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0026",
+    "language": "ar",
+    "created_at": "2026-12-12T15:52:26.653648Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Gestion",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0027",
+    "language": "darja",
+    "created_at": "2026-12-12T15:52:26.653715Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Gestion",
+    "campus": "Ariana"
+  },
+  {
+    "id": "STU-0028",
+    "language": "fr",
+    "created_at": "2026-12-12T15:52:26.653788Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Informatique",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0029",
+    "language": "ar",
+    "created_at": "2026-12-12T15:52:26.653856Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Informatique",
+    "campus": "Tunis"
+  },
+  {
+    "id": "STU-0030",
+    "language": "darja",
+    "created_at": "2026-12-12T15:52:26.653928Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": false
+    },
+    "grade": "L3 Économie",
+    "campus": "Ariana"
+  }
+]

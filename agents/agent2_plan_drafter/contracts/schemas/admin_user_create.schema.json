@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "Role": {
+      "enum": [
+        "admin",
+        "case_manager",
+        "teacher",
+        "support_staff",
+        "authorized_reviewer",
+        "follow_up_staff",
+        "leadership",
+        "family",
+        "student",
+        "agent"
+      ],
+      "title": "Role",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "examples": [
+        "T-12"
+      ],
+      "title": "Id",
+      "type": "string"
+    },
+    "email": {
+      "title": "Email",
+      "type": "string"
+    },
+    "display_name": {
+      "title": "Display Name",
+      "type": "string"
+    },
+    "role": {
+      "$ref": "#/$defs/Role"
+    },
+    "password": {
+      "minLength": 8,
+      "title": "Password",
+      "type": "string"
+    },
+    "student_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Obligatoire pour family / student",
+      "title": "Student Id"
+    }
+  },
+  "required": [
+    "id",
+    "email",
+    "display_name",
+    "role",
+    "password"
+  ],
+  "title": "UserCreate",
+  "type": "object"
+}

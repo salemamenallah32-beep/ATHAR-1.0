@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "LockDecision": {
+      "enum": [
+        "approve",
+        "modify",
+        "reject",
+        "more_info",
+        "maintain",
+        "adapt",
+        "close"
+      ],
+      "title": "LockDecision",
+      "type": "string"
+    },
+    "Role": {
+      "enum": [
+        "admin",
+        "case_manager",
+        "teacher",
+        "support_staff",
+        "authorized_reviewer",
+        "follow_up_staff",
+        "leadership",
+        "family",
+        "student",
+        "agent"
+      ],
+      "title": "Role",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "POST /cases/{case_id}/locks/{lock}. Seul un humain autorisé peut l'appeler.\n\nlock 1 : approve | modify | reject   (target = questionnaire_id)\nlock 2 : approve | modify | more_info | reject  (target = case, facteurs courants)\nlock 3 : approve | modify | reject   (target = plan_id)\nlock 4 : maintain | adapt | close    (target = progress_report_id)",
+  "properties": {
+    "decision": {
+      "$ref": "#/$defs/LockDecision"
+    },
+    "reviewer_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Ignoré : le relecteur vient du jeton JWT",
+      "title": "Reviewer Id"
+    },
+    "reviewer_role": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Role"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Ignoré : le rôle vient du jeton JWT"
+    },
+    "target_id": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "questionnaire_id (1), plan_id (3), progress_report_id (4)",
+      "title": "Target Id"
+    },
+    "reason": {
+      "default": "",
+      "description": "Obligatoire pour reject / modify / close",
+      "title": "Reason",
+      "type": "string"
+    },
+    "edits": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Lock 1 : {'questions': [...], 'recipient_id': 'T-03'} ; lock 2 : {'factor_status': {id: 'confirmed'}}",
+      "title": "Edits"
+    }
+  },
+  "required": [
+    "decision"
+  ],
+  "title": "LockDecisionIn",
+  "type": "object"
+}

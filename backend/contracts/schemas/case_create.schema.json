@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "description": "Entrée B : création manuelle (plainte, observation, demande famille, signalement).",
+  "properties": {
+    "student_id": {
+      "title": "Student Id",
+      "type": "string"
+    },
+    "reason": {
+      "maxLength": 2000,
+      "title": "Reason",
+      "type": "string"
+    },
+    "source": {
+      "examples": [
+        "teacher:T-12"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "owner": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Id du case manager",
+      "title": "Owner"
+    }
+  },
+  "required": [
+    "student_id",
+    "reason",
+    "source"
+  ],
+  "title": "CaseCreate",
+  "type": "object"
+}

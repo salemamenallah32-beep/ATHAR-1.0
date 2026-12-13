@@ -1,0 +1,6 @@
+student_id,date,type,value,subject,text,source
+STU-0001,2026-12-07,absence,1,,,import_csv
+STU-0001,2026-12-11,absence,1,,,import_csv
+STU-0001,2026-12-10,grade,9.5,Comptabilité,,import_csv
+STU-0007,2026-12-09,grade,13,Mathématiques,,import_csv
+STU-0003,2026-12-08,teacher_observation,,,"S'endort en cours le matin",teacher:T-11

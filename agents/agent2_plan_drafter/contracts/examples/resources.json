@@ -1,0 +1,288 @@
+[
+  {
+    "id": 1,
+    "description": "Tutorat entre pairs du campus (donnée d'exemple)",
+    "city": "Tunis",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "learning"
+    ],
+    "name": "Tutorat entre pairs du campus",
+    "type": "educational",
+    "eligibility": "Tous les étudiants inscrits",
+    "languages": [
+      "fr",
+      "ar"
+    ],
+    "last_verified": "2026-06-05"
+  },
+  {
+    "id": 2,
+    "description": "Atelier méthodologie et examens (donnée d'exemple)",
+    "city": "Tunis",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "learning"
+    ],
+    "name": "Atelier méthodologie et examens",
+    "type": "educational",
+    "eligibility": "L1 et L2",
+    "languages": [
+      "fr"
+    ],
+    "last_verified": "2026-05-27"
+  },
+  {
+    "id": 3,
+    "description": "Cours de soutien en mathématiques (association de quartier) (donnée d'exemple)",
+    "city": "Ariana",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "learning"
+    ],
+    "name": "Cours de soutien en mathématiques (association de quartier)",
+    "type": "educational",
+    "eligibility": "Gratuit, sur inscription",
+    "languages": [
+      "fr",
+      "ar",
+      "darja"
+    ],
+    "last_verified": "2026-06-06"
+  },
+  {
+    "id": 4,
+    "description": "Abonnement de transport étudiant subventionné (donnée d'exemple)",
+    "city": "Tunis",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "attendance_access"
+    ],
+    "name": "Abonnement de transport étudiant subventionné",
+    "type": "transport",
+    "eligibility": "Étudiants boursiers ou domicile > 10 km",
+    "languages": [
+      "ar",
+      "fr"
+    ],
+    "last_verified": "2026-06-22"
+  },
+  {
+    "id": 5,
+    "description": "Navette inter-campus (donnée d'exemple)",
+    "city": "Ariana",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "attendance_access"
+    ],
+    "name": "Navette inter-campus",
+    "type": "transport",
+    "eligibility": "Étudiants inscrits à Ariana",
+    "languages": [
+      "ar",
+      "fr"
+    ],
+    "last_verified": "2026-08-19"
+  },
+  {
+    "id": 6,
+    "description": "Aménagement d'emploi du temps (scolarité) (donnée d'exemple)",
+    "city": "Tunis",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "attendance_access"
+    ],
+    "name": "Aménagement d'emploi du temps (scolarité)",
+    "type": "educational",
+    "eligibility": "Sur demande motivée",
+    "languages": [
+      "fr"
+    ],
+    "last_verified": "2026-07-30"
+  },
+  {
+    "id": 7,
+    "description": "Bureau des bourses et aides sociales (donnée d'exemple)",
+    "city": "Tunis",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "social_wellbeing"
+    ],
+    "name": "Bureau des bourses et aides sociales",
+    "type": "financial",
+    "eligibility": "Revenu familial sous le plafond",
+    "languages": [
+      "ar",
+      "fr"
+    ],
+    "last_verified": "2026-11-17"
+  },
+  {
+    "id": 8,
+    "description": "Fonds d'urgence étudiant (donnée d'exemple)",
+    "city": "Tunis",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "social_wellbeing"
+    ],
+    "name": "Fonds d'urgence étudiant",
+    "type": "financial",
+    "eligibility": "Situation financière soudaine, dossier simplifié",
+    "languages": [
+      "ar",
+      "fr"
+    ],
+    "last_verified": "2026-07-17"
+  },
+  {
+    "id": 9,
+    "description": "Restaurant universitaire à tarif réduit (donnée d'exemple)",
+    "city": "Tunis",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "social_wellbeing"
+    ],
+    "name": "Restaurant universitaire à tarif réduit",
+    "type": "social",
+    "eligibility": "Étudiants boursiers",
+    "languages": [
+      "ar",
+      "fr"
+    ],
+    "last_verified": "2026-07-16"
+  },
+  {
+    "id": 10,
+    "description": "Cellule d'écoute psychologique (donnée d'exemple)",
+    "city": "Tunis",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "social_wellbeing"
+    ],
+    "name": "Cellule d'écoute psychologique",
+    "type": "health",
+    "eligibility": "Gratuit, confidentiel",
+    "languages": [
+      "ar",
+      "fr",
+      "darja"
+    ],
+    "last_verified": "2026-05-31"
+  },
+  {
+    "id": 11,
+    "description": "Association d'entraide étudiante (donnée d'exemple)",
+    "city": "Ariana",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "social_wellbeing"
+    ],
+    "name": "Association d'entraide étudiante",
+    "type": "social",
+    "eligibility": "Ouvert à tous",
+    "languages": [
+      "ar",
+      "darja"
+    ],
+    "last_verified": "2026-07-29"
+  },
+  {
+    "id": 12,
+    "description": "Cellule handicap et accessibilité (donnée d'exemple)",
+    "city": "Tunis",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "accessibility"
+    ],
+    "name": "Cellule handicap et accessibilité",
+    "type": "accessibility",
+    "eligibility": "Sur avis d'un professionnel qualifié",
+    "languages": [
+      "fr",
+      "ar"
+    ],
+    "last_verified": "2026-07-27"
+  },
+  {
+    "id": 13,
+    "description": "Consultation ophtalmologique solidaire (donnée d'exemple)",
+    "city": "Tunis",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "accessibility"
+    ],
+    "name": "Consultation ophtalmologique solidaire",
+    "type": "health",
+    "eligibility": "Étudiants, tarif solidaire",
+    "languages": [
+      "ar",
+      "fr"
+    ],
+    "last_verified": "2026-09-07"
+  },
+  {
+    "id": 14,
+    "description": "Tiers temps et supports agrandis aux examens (donnée d'exemple)",
+    "city": "Tunis",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "accessibility",
+      "learning"
+    ],
+    "name": "Tiers temps et supports agrandis aux examens",
+    "type": "accessibility",
+    "eligibility": "Après évaluation spécialisée",
+    "languages": [
+      "fr"
+    ],
+    "last_verified": "2026-10-15"
+  },
+  {
+    "id": 15,
+    "description": "Job étudiant compatible avec les cours (donnée d'exemple)",
+    "city": "Tunis",
+    "contact": "contact@exemple.tn",
+    "available": true,
+    "is_sample": true,
+    "support_classes": [
+      "social_wellbeing",
+      "attendance_access"
+    ],
+    "name": "Job étudiant compatible avec les cours",
+    "type": "financial",
+    "eligibility": "Max 10 h/semaine",
+    "languages": [
+      "ar",
+      "fr"
+    ],
+    "last_verified": "2026-11-15"
+  }
+]

@@ -1,0 +1,58 @@
+# ATHAR - full stack:  cp .env.example .env && docker compose up --build
+#   web app       http://localhost:5173
+#   platform API  http://localhost:8000/docs
+#   orchestrator  http://localhost:8001/docs
+services:
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      ATHAR_JWT_SECRET: ${ATHAR_JWT_SECRET:?set ATHAR_JWT_SECRET in .env}
+      ATHAR_DATABASE_URL: sqlite:////data/athar.db
+      ATHAR_CORS_ORIGINS: http://localhost:5173
+    volumes: [athar-data:/data]
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 12
+
+  orchestrator:
+    build: { context: ., dockerfile: orchestrator/Dockerfile }
+    environment:
+      ORCH_REQUIRE_AUTH: "1"
+      ATHAR_JWT_SECRET: ${ATHAR_JWT_SECRET}
+      ATHAR_API_URL: http://backend:8000
+      ATHAR_AGENT_EMAIL: ${ATHAR_AGENT_EMAIL:-agents@athar.demo}
+      ATHAR_AGENT_PASSWORD: ${ATHAR_AGENT_PASSWORD}
+      ATHAR_CORS_ORIGINS: http://localhost:5173
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      NAJDA_AGENT_TIMEOUT: "60"
+    depends_on:
+      backend: { condition: service_healthy }
+    ports: ["8001:8001"]
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+        VITE_ORCHESTRATOR_URL: ${VITE_ORCHESTRATOR_URL:-http://localhost:8001}
+    depends_on: [backend, orchestrator]
+    ports: ["5173:80"]
+
+  # Optional LLM plan drafter for the platform-API workflow (needs GEMINI_API_KEY):
+  #   docker compose --profile llm up --build
+  agent2-plan-drafter:
+    profiles: ["llm"]
+    build: ./agents/agent2_plan_drafter
+    environment:
+      ATHAR_API_URL: http://backend:8000
+      LLM_API_KEY: ${GEMINI_API_KEY:-}
+      LLM_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      AGENT2_INTERNAL_SECRET: ${ATHAR_JWT_SECRET}
+    depends_on: [backend]
+    ports: ["8002:8002"]
+
+volumes:
+  athar-data:

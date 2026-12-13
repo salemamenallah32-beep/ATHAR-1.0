@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "FollowUpEvolution": {
+      "enum": [
+        "progress",
+        "insufficient_progress",
+        "new_signal"
+      ],
+      "title": "FollowUpEvolution",
+      "type": "string"
+    },
+    "FollowUpProposal": {
+      "enum": [
+        "maintain",
+        "propose_closure",
+        "adapt_plan",
+        "reassess"
+      ],
+      "title": "FollowUpProposal",
+      "type": "string"
+    },
+    "IndicatorProgress": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "initial": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Initial"
+        },
+        "current": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "IndicatorProgress",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Sortie Agent 6, phase 9. POST /cases/{case_id}/progress-reports -> attend verrou 4",
+  "properties": {
+    "plan_id": {
+      "title": "Plan Id",
+      "type": "integer"
+    },
+    "indicators": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/IndicatorProgress"
+      },
+      "title": "Indicators",
+      "type": "array"
+    },
+    "actions_completed": {
+      "default": 0,
+      "title": "Actions Completed",
+      "type": "integer"
+    },
+    "actions_total": {
+      "default": 0,
+      "title": "Actions Total",
+      "type": "integer"
+    },
+    "remaining_needs": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Remaining Needs",
+      "type": "array"
+    },
+    "new_signals": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "New Signals",
+      "type": "array"
+    },
+    "evolution": {
+      "$ref": "#/$defs/FollowUpEvolution"
+    },
+    "proposal": {
+      "$ref": "#/$defs/FollowUpProposal"
+    },
+    "summary": {
+      "default": "",
+      "title": "Summary",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "plan_id",
+    "evolution",
+    "proposal",
+    "model_version"
+  ],
+  "title": "ProgressReportIn",
+  "type": "object"
+}

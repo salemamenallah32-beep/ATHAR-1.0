@@ -1,0 +1,28 @@
+{
+  "total_students": 30,
+  "total_cases": 4,
+  "by_status": {
+    "new_case": 1,
+    "active": 1,
+    "cause_analysis_pending": 1,
+    "closed": 1
+  },
+  "by_priority": {
+    "medium": 2,
+    "high": 1,
+    "low": 1
+  },
+  "by_support_class": {
+    "learning": 1,
+    "accessibility": 1,
+    "social_wellbeing": 1,
+    "attendance_access": 2
+  },
+  "pending_locks": [
+    {
+      "case_id": "CASE-2026-003",
+      "lock": 2,
+      "priority": "high"
+    }
+  ]
+}

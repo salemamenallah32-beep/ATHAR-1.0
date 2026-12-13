@@ -1,0 +1,168 @@
+[
+  {
+    "action": "case.create",
+    "at": "2026-12-12T15:52:26.948795Z",
+    "actor": "AGENT-1",
+    "details": {
+      "source": "agent1"
+    },
+    "actor_type": "agent",
+    "id": 3,
+    "case_id": "CASE-2026-002",
+    "model_version": null
+  },
+  {
+    "action": "agent1.situation_report",
+    "at": "2026-12-12T15:52:26.958435Z",
+    "actor": "agent1",
+    "details": {
+      "signals": 2,
+      "new_status": "needs_investigation"
+    },
+    "actor_type": "agent",
+    "id": 4,
+    "case_id": "CASE-2026-002",
+    "model_version": "agent1-xgb-0.1"
+  },
+  {
+    "action": "agent1.questionnaire_draft",
+    "at": "2026-12-12T15:52:26.970110Z",
+    "actor": "agent1",
+    "details": {
+      "respondent": "teacher"
+    },
+    "actor_type": "agent",
+    "id": 5,
+    "case_id": "CASE-2026-002",
+    "model_version": "agent1-llm-0.1"
+  },
+  {
+    "action": "lock1.approve",
+    "at": "2026-12-12T15:52:27.071735Z",
+    "actor": "CM-01",
+    "details": {
+      "target_type": "questionnaire",
+      "target_id": 1,
+      "reason": "",
+      "new_status": "surveys_sent"
+    },
+    "actor_type": "human",
+    "id": 7,
+    "case_id": "CASE-2026-002",
+    "model_version": null
+  },
+  {
+    "action": "questionnaire.answers",
+    "at": "2026-12-12T15:52:27.172500Z",
+    "actor": "T-03",
+    "details": {
+      "questionnaire_id": 1,
+      "complete": true
+    },
+    "actor_type": "human",
+    "id": 9,
+    "case_id": "CASE-2026-002",
+    "model_version": null
+  },
+  {
+    "action": "agent2.cause_analysis",
+    "at": "2026-12-12T15:52:27.187931Z",
+    "actor": "agent2",
+    "details": {
+      "factor_ids": [
+        1,
+        2
+      ],
+      "sufficient": true
+    },
+    "actor_type": "agent",
+    "id": 10,
+    "case_id": "CASE-2026-002",
+    "model_version": "agent2-llm-0.1"
+  },
+  {
+    "action": "lock2.approve",
+    "at": "2026-12-12T15:52:27.198065Z",
+    "actor": "CM-01",
+    "details": {
+      "target_type": "case",
+      "target_id": null,
+      "reason": "",
+      "new_status": "planning"
+    },
+    "actor_type": "human",
+    "id": 11,
+    "case_id": "CASE-2026-002",
+    "model_version": null
+  },
+  {
+    "action": "agent3.plan_draft",
+    "at": "2026-12-12T15:52:27.214821Z",
+    "actor": "agent3",
+    "details": {
+      "plan_id": 1,
+      "version": 1
+    },
+    "actor_type": "agent",
+    "id": 12,
+    "case_id": "CASE-2026-002",
+    "model_version": "agent3-llm-0.1"
+  },
+  {
+    "action": "agent4.matches",
+    "at": "2026-12-12T15:52:27.232222Z",
+    "actor": "agent4",
+    "details": {
+      "plan_id": 1,
+      "matches": 2,
+      "unmet": 0
+    },
+    "actor_type": "agent",
+    "id": 13,
+    "case_id": "CASE-2026-002",
+    "model_version": "agent4-rag-0.1"
+  },
+  {
+    "action": "validator.report",
+    "at": "2026-12-12T15:52:27.245065Z",
+    "actor": "validator-rules",
+    "details": {
+      "plan_id": 1,
+      "verdict": "valid",
+      "failed": []
+    },
+    "actor_type": "agent",
+    "id": 14,
+    "case_id": "CASE-2026-002",
+    "model_version": null
+  },
+  {
+    "action": "lock3.approve",
+    "at": "2026-12-12T15:52:27.257126Z",
+    "actor": "CM-01",
+    "details": {
+      "target_type": "plan",
+      "target_id": 1,
+      "reason": "",
+      "new_status": "active"
+    },
+    "actor_type": "human",
+    "id": 15,
+    "case_id": "CASE-2026-002",
+    "model_version": null
+  },
+  {
+    "action": "action.status",
+    "at": "2026-12-12T15:52:27.268820Z",
+    "actor": "T-03",
+    "details": {
+      "action_id": 1,
+      "status": "in_progress",
+      "note": null
+    },
+    "actor_type": "human",
+    "id": 16,
+    "case_id": "CASE-2026-002",
+    "model_version": null
+  }
+]

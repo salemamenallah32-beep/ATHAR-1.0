@@ -1,0 +1,100 @@
+{
+  "$defs": {
+    "ResourceType": {
+      "enum": [
+        "educational",
+        "social",
+        "accessibility",
+        "health",
+        "transport",
+        "financial"
+      ],
+      "title": "ResourceType",
+      "type": "string"
+    },
+    "SupportClass": {
+      "description": "Les 4 classes de besoin (Agent 1, multi-label).",
+      "enum": [
+        "learning",
+        "attendance_access",
+        "social_wellbeing",
+        "accessibility"
+      ],
+      "title": "SupportClass",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "type": {
+      "$ref": "#/$defs/ResourceType"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "support_classes": {
+      "items": {
+        "$ref": "#/$defs/SupportClass"
+      },
+      "minItems": 1,
+      "title": "Support Classes",
+      "type": "array"
+    },
+    "city": {
+      "default": "Tunis",
+      "title": "City",
+      "type": "string"
+    },
+    "eligibility": {
+      "minLength": 1,
+      "title": "Eligibility",
+      "type": "string"
+    },
+    "contact": {
+      "default": "",
+      "title": "Contact",
+      "type": "string"
+    },
+    "languages": {
+      "default": [
+        "fr",
+        "ar"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "title": "Languages",
+      "type": "array"
+    },
+    "available": {
+      "default": true,
+      "title": "Available",
+      "type": "boolean"
+    },
+    "last_verified": {
+      "format": "date",
+      "title": "Last Verified",
+      "type": "string"
+    },
+    "is_sample": {
+      "default": false,
+      "title": "Is Sample",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "name",
+    "type",
+    "support_classes",
+    "eligibility",
+    "last_verified"
+  ],
+  "title": "ResourceCreate",
+  "type": "object"
+}

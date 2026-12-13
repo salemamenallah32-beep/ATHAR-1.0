@@ -1,0 +1,192 @@
+{
+  "case_id": "CASE-2026-010",
+  "student_id": "STU-0010",
+  "grade": "4e année primaire",
+  "campus": "Tunis",
+  "language": "fr",
+  "consents": {
+    "academic_records": true,
+    "surveys": true,
+    "family_contact": true,
+    "guardian_consent": true
+  },
+  "status": "planning",
+  "events": [
+    {
+      "type": "absence",
+      "id": 41,
+      "date": "2026-11-03",
+      "value": 1.0,
+      "subject": null,
+      "text": null,
+      "source": "import_csv"
+    },
+    {
+      "type": "absence",
+      "id": 42,
+      "date": "2026-11-07",
+      "value": 1.0,
+      "subject": null,
+      "text": null,
+      "source": "import_csv"
+    },
+    {
+      "type": "absence",
+      "id": 43,
+      "date": "2026-11-17",
+      "value": 1.0,
+      "subject": null,
+      "text": null,
+      "source": "import_csv"
+    },
+    {
+      "type": "grade",
+      "id": 51,
+      "date": "2026-10-20",
+      "value": 14.0,
+      "subject": "Mathématiques",
+      "text": null,
+      "source": "import_csv"
+    },
+    {
+      "type": "grade",
+      "id": 52,
+      "date": "2026-11-24",
+      "value": 8.5,
+      "subject": "Mathématiques",
+      "text": null,
+      "source": "import_csv"
+    },
+    {
+      "type": "teacher_observation",
+      "id": 61,
+      "date": "2026-11-20",
+      "value": null,
+      "subject": null,
+      "text": "Se décourage vite en calcul, hésite à lever la main.",
+      "source": "teacher:T-04"
+    }
+  ],
+  "signals": [
+    {
+      "id": 1,
+      "indicator": "absence_rate_mon_fri",
+      "description": "Absences surtout le lundi et le vendredi sur 6 semaines",
+      "value_before": 0.05,
+      "value_after": 0.35,
+      "support_class": "attendance_access",
+      "sources": [
+        {
+          "kind": "event",
+          "ref_id": "41",
+          "excerpt": null
+        }
+      ],
+      "model_version": "agent1-xgb-0.1"
+    },
+    {
+      "id": 2,
+      "indicator": "math_avg",
+      "description": "Moyenne en mathématiques de 14 à 8,5 en 5 semaines",
+      "value_before": 14.0,
+      "value_after": 8.5,
+      "support_class": "learning",
+      "sources": [
+        {
+          "kind": "event",
+          "ref_id": "52",
+          "excerpt": null
+        }
+      ],
+      "model_version": "agent1-xgb-0.1"
+    }
+  ],
+  "classification": [
+    {
+      "support_class": "attendance_access",
+      "confidence": 0.8,
+      "justification": "Absences concentrées en début et fin de semaine"
+    },
+    {
+      "support_class": "learning",
+      "confidence": 0.7,
+      "justification": "Baisse nette en mathématiques"
+    }
+  ],
+  "questionnaires": [
+    {
+      "id": 1,
+      "respondent_type": "family",
+      "purpose": "Comprendre les absences du lundi et du vendredi",
+      "qa": [
+        {
+          "ref_id": "Q1:q1",
+          "question": "Le trajet vers l'école pose-t-il des difficultés ?",
+          "answer": "oui",
+          "dont_know": false,
+          "prefer_not_to_answer": false
+        },
+        {
+          "ref_id": "Q1:q2",
+          "question": "Si oui, lesquelles ?",
+          "answer": "Le bus passe rarement le lundi matin et nous n'avons pas de voiture.",
+          "dont_know": false,
+          "prefer_not_to_answer": false
+        },
+        {
+          "ref_id": "Q1:q3",
+          "question": "Votre enfant dort-il suffisamment les veilles de classe ?",
+          "answer": null,
+          "dont_know": false,
+          "prefer_not_to_answer": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "respondent_type": "teacher",
+      "purpose": "Comprendre la baisse en mathématiques",
+      "qa": [
+        {
+          "ref_id": "Q2:q1",
+          "question": "Quelles notions de calcul posent le plus de difficulté ?",
+          "answer": "Les multiplications et les problèmes à étapes.",
+          "dont_know": false,
+          "prefer_not_to_answer": false
+        },
+        {
+          "ref_id": "Q2:q2",
+          "question": "L'élève a-t-il manqué des séances importantes ?",
+          "answer": "oui",
+          "dont_know": false,
+          "prefer_not_to_answer": false
+        },
+        {
+          "ref_id": "Q2:q3",
+          "question": "Un soutien en classe a-t-il déjà été mis en place ?",
+          "answer": null,
+          "dont_know": true,
+          "prefer_not_to_answer": false
+        }
+      ]
+    }
+  ],
+  "factors": [
+    {
+      "id": "1",
+      "support_class": "learning",
+      "description": "Difficulté en mathématiques (multiplications, problèmes à étapes)",
+      "status": "confirmed",
+      "confidence": "high"
+    },
+    {
+      "id": "2",
+      "support_class": "attendance_access",
+      "description": "Absences concentrées le lundi liées au transport",
+      "status": "confirmed",
+      "confidence": "high"
+    }
+  ],
+  "current_plan": null,
+  "progress_reports": []
+}

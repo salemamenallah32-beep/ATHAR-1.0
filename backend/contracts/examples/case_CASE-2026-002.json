@@ -1,0 +1,466 @@
+{
+  "support_classes": [
+    "learning",
+    "accessibility"
+  ],
+  "student_id": "STU-0002",
+  "status": "active",
+  "missing_information": [
+    "Avis de l'étudiant",
+    "Conditions en classe"
+  ],
+  "summary": "Baisse à l'écrit, oral bon, gêne visuelle signalée.",
+  "opening_source": "agent1",
+  "survey_rounds": 1,
+  "updated_at": "2026-12-12T15:52:27.256886Z",
+  "closure_reason": null,
+  "priority": "medium",
+  "id": "CASE-2026-002",
+  "classification": [
+    {
+      "support_class": "learning",
+      "confidence": 0.81,
+      "justification": "Chute continue à l'écrit uniquement"
+    },
+    {
+      "support_class": "accessibility",
+      "confidence": 0.62,
+      "justification": "Source autorisée : service médical"
+    }
+  ],
+  "needs_investigation": true,
+  "opening_reason": "Baisse régulière des notes à l'écrit",
+  "owner": "CM-01",
+  "created_at": "2026-11-18T09:00:00Z",
+  "closed_at": null,
+  "student": {
+    "id": "STU-0002",
+    "language": "ar",
+    "created_at": "2026-12-12T15:52:26.651812Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L2 Gestion",
+    "campus": "Tunis"
+  },
+  "signals": [
+    {
+      "indicator": "written_exam_avg",
+      "value_before": 13.4,
+      "case_id": "CASE-2026-002",
+      "support_class": "learning",
+      "model_version": "agent1-xgb-0.1",
+      "description": "Moyenne à l'écrit de 13,4 à 7,4 en 12 semaines",
+      "id": 1,
+      "value_after": 7.4,
+      "sources": [
+        {
+          "kind": "event",
+          "ref_id": "grades:STU-0002",
+          "excerpt": "notes écrites semaines 1 à 11"
+        }
+      ],
+      "created_at": "2026-12-12T15:52:26.958038Z"
+    },
+    {
+      "indicator": "board_reading",
+      "value_before": null,
+      "case_id": "CASE-2026-002",
+      "support_class": "accessibility",
+      "model_version": "agent1-xgb-0.1",
+      "description": "Gêne visuelle signalée par le service médical scolaire",
+      "id": 2,
+      "value_after": null,
+      "sources": [
+        {
+          "kind": "record",
+          "ref_id": "medical_office",
+          "excerpt": "consultation conseillée"
+        }
+      ],
+      "created_at": "2026-12-12T15:52:26.958261Z"
+    }
+  ],
+  "questionnaires": [
+    {
+      "case_id": "CASE-2026-002",
+      "respondent_type": "teacher",
+      "purpose": "Comprendre la différence écrit / oral",
+      "answers": [
+        {
+          "question_id": "q1",
+          "value": "Fond",
+          "dont_know": false,
+          "prefer_not_to_answer": false
+        },
+        {
+          "question_id": "q2",
+          "value": "oui",
+          "dont_know": false,
+          "prefer_not_to_answer": false
+        },
+        {
+          "question_id": "q3",
+          "value": "Le placer devant et lui donner les supports imprimés en grand",
+          "dont_know": false,
+          "prefer_not_to_answer": false
+        }
+      ],
+      "recipient_id": "T-03",
+      "model_version": "agent1-llm-0.1",
+      "sent_at": "2026-12-12T15:52:27.068792Z",
+      "language": "fr",
+      "id": 1,
+      "questions": [
+        {
+          "id": "q1",
+          "text": "Où l'étudiant est-il assis en cours ?",
+          "answer_type": "single_choice",
+          "options": [
+            "Devant",
+            "Milieu",
+            "Fond"
+          ],
+          "allow_dont_know": true,
+          "allow_prefer_not_to_answer": true
+        },
+        {
+          "id": "q2",
+          "text": "Avez-vous remarqué une difficulté à lire les supports projetés ?",
+          "answer_type": "yes_no",
+          "options": [],
+          "allow_dont_know": true,
+          "allow_prefer_not_to_answer": true
+        },
+        {
+          "id": "q3",
+          "text": "Quelle adaptation simple vous semble possible ?",
+          "answer_type": "free_text",
+          "options": [],
+          "allow_dont_know": true,
+          "allow_prefer_not_to_answer": true
+        }
+      ],
+      "respondent_label": "teacher:T-03",
+      "status": "answered",
+      "created_at": "2026-12-12T15:52:26.969856Z",
+      "answered_at": "2026-12-12T15:52:27.170186Z"
+    }
+  ],
+  "factors": [
+    {
+      "id": 1,
+      "description": "Difficulté à lire le tableau à distance",
+      "confidence": "high",
+      "sources": [
+        {
+          "kind": "questionnaire_answer",
+          "ref_id": "Q1:q2",
+          "excerpt": null
+        },
+        {
+          "kind": "record",
+          "ref_id": "medical_office",
+          "excerpt": null
+        }
+      ],
+      "active": true,
+      "created_at": "2026-12-12T15:52:27.185690Z",
+      "status": "confirmed",
+      "support_class": "accessibility",
+      "case_id": "CASE-2026-002",
+      "justification": "Observation enseignant + service médical",
+      "validated": true,
+      "model_version": "agent2-llm-0.1"
+    },
+    {
+      "id": 2,
+      "description": "Retard accumulé sur les cours écrits",
+      "confidence": "medium",
+      "sources": [
+        {
+          "kind": "event",
+          "ref_id": "grades:STU-0002",
+          "excerpt": null
+        }
+      ],
+      "active": true,
+      "created_at": "2026-12-12T15:52:27.187350Z",
+      "status": "hypothesis",
+      "support_class": "learning",
+      "case_id": "CASE-2026-002",
+      "justification": "Chute des notes écrites seulement",
+      "validated": true,
+      "model_version": "agent2-llm-0.1"
+    }
+  ],
+  "cause_analysis": {
+    "id": 1,
+    "contradictions": [],
+    "follow_up_questions": [],
+    "specialised_assessment_suggested": true,
+    "model_version": "agent2-llm-0.1",
+    "case_id": "CASE-2026-002",
+    "unknowns": [
+      "Avis de l'étudiant"
+    ],
+    "information_sufficient": true,
+    "summary": "Une évaluation visuelle spécialisée pourrait être utile. Aucun diagnostic n'est posé.",
+    "created_at": "2026-12-12T15:52:27.187721Z"
+  },
+  "plan": {
+    "case_id": "CASE-2026-002",
+    "objectives": [
+      "Rendre les supports de cours lisibles",
+      "Remonter la moyenne à l'écrit au-dessus de 10"
+    ],
+    "version": 1,
+    "validation_report": {
+      "verdict": "valid",
+      "checks": [
+        {
+          "rule_id": "R1_required_fields",
+          "passed": true,
+          "message": "Le plan a au moins un objectif et une action",
+          "action_id": null
+        },
+        {
+          "rule_id": "R2_owner_and_due_date",
+          "passed": true,
+          "message": "Responsable et échéance présents",
+          "action_id": 1
+        },
+        {
+          "rule_id": "R3_measurable_indicator",
+          "passed": true,
+          "message": "Indicateur et cible présents",
+          "action_id": 1
+        },
+        {
+          "rule_id": "R5_no_diagnosis_no_stigma",
+          "passed": true,
+          "message": "Formulation neutre",
+          "action_id": 1
+        },
+        {
+          "rule_id": "R6_linked_to_validated_factors",
+          "passed": true,
+          "message": "Liée à des facteurs validés",
+          "action_id": 1
+        },
+        {
+          "rule_id": "R2_owner_and_due_date",
+          "passed": true,
+          "message": "Responsable et échéance présents",
+          "action_id": 2
+        },
+        {
+          "rule_id": "R3_measurable_indicator",
+          "passed": true,
+          "message": "Indicateur et cible présents",
+          "action_id": 2
+        },
+        {
+          "rule_id": "R5_no_diagnosis_no_stigma",
+          "passed": true,
+          "message": "Formulation neutre",
+          "action_id": 2
+        },
+        {
+          "rule_id": "R6_linked_to_validated_factors",
+          "passed": true,
+          "message": "Liée à des facteurs validés",
+          "action_id": 2
+        },
+        {
+          "rule_id": "R2_owner_and_due_date",
+          "passed": true,
+          "message": "Responsable et échéance présents",
+          "action_id": 3
+        },
+        {
+          "rule_id": "R3_measurable_indicator",
+          "passed": true,
+          "message": "Indicateur et cible présents",
+          "action_id": 3
+        },
+        {
+          "rule_id": "R5_no_diagnosis_no_stigma",
+          "passed": true,
+          "message": "Formulation neutre",
+          "action_id": 3
+        },
+        {
+          "rule_id": "R6_linked_to_validated_factors",
+          "passed": true,
+          "message": "Liée à des facteurs validés",
+          "action_id": 3
+        },
+        {
+          "rule_id": "R5_no_diagnosis_no_stigma",
+          "passed": true,
+          "message": "Objectifs neutres",
+          "action_id": null
+        },
+        {
+          "rule_id": "R4_resource_valid",
+          "passed": true,
+          "message": "« Consultation ophtalmologique solidaire » valide",
+          "action_id": 2
+        },
+        {
+          "rule_id": "R4_resource_valid",
+          "passed": true,
+          "message": "« Tutorat entre pairs du campus » valide",
+          "action_id": 3
+        }
+      ],
+      "llm_coherence": null,
+      "engine": "rules-v1",
+      "next": "verrou 3 : approbation humaine",
+      "checked_at": "2026-12-12T15:52:27.244882+00:00"
+    },
+    "model_version": "agent3-llm-0.1",
+    "approved_at": "2026-12-12T15:52:27.255395Z",
+    "status": "approved",
+    "id": 1,
+    "summary": "Adapter l'accès aux supports puis rattraper à l'écrit.",
+    "correction_loops": 0,
+    "created_at": "2026-12-12T15:52:27.209973Z",
+    "actions": [
+      {
+        "id": 1,
+        "description": "",
+        "owner_role": "teacher",
+        "due_date": "2026-12-19",
+        "target": "100 % des cours sur 4 semaines",
+        "factor_ids": [
+          1
+        ],
+        "updated_at": "2026-12-12T15:52:27.268721Z",
+        "support_class": "accessibility",
+        "plan_id": 1,
+        "title": "Placement au premier rang et supports imprimés agrandis",
+        "owner_name": "T-03",
+        "indicator": "Supports agrandis fournis à chaque cours",
+        "expected_outcome": "L'étudiant lit les supports sans gêne",
+        "status": "in_progress"
+      },
+      {
+        "id": 2,
+        "description": "",
+        "owner_role": "case_manager",
+        "due_date": "2026-12-26",
+        "target": "Rendez-vous sous 2 semaines",
+        "factor_ids": [
+          1
+        ],
+        "updated_at": "2026-12-12T15:52:27.213941Z",
+        "support_class": "accessibility",
+        "plan_id": 1,
+        "title": "Orientation vers une consultation visuelle",
+        "owner_name": "CM-01",
+        "indicator": "Rendez-vous pris",
+        "expected_outcome": "Une évaluation spécialisée est faite par un professionnel",
+        "status": "not_started"
+      },
+      {
+        "id": 3,
+        "description": "",
+        "owner_role": "support_staff",
+        "due_date": "2027-01-11",
+        "target": ">= 10/20 au prochain contrôle",
+        "factor_ids": [
+          2
+        ],
+        "updated_at": "2026-12-12T15:52:27.214440Z",
+        "support_class": "learning",
+        "plan_id": 1,
+        "title": "Tutorat écrit 2 fois par semaine",
+        "owner_name": "SS-02",
+        "indicator": "Moyenne aux écrits",
+        "expected_outcome": "Rattrapage du retard à l'écrit",
+        "status": "not_started"
+      }
+    ],
+    "matches": [
+      {
+        "plan_id": 1,
+        "action_id": 2,
+        "score": 0.88,
+        "justification": "Besoin visuel, tarif solidaire, à Tunis",
+        "unmet_need": null,
+        "created_at": "2026-12-12T15:52:27.231944Z",
+        "id": 1,
+        "resource_id": 13,
+        "access_conditions": null,
+        "model_version": "agent4-rag-0.1"
+      },
+      {
+        "plan_id": 1,
+        "action_id": 3,
+        "score": 0.79,
+        "justification": "Soutien écrit gratuit sur le campus",
+        "unmet_need": null,
+        "created_at": "2026-12-12T15:52:27.232137Z",
+        "id": 2,
+        "resource_id": 1,
+        "access_conditions": null,
+        "model_version": "agent4-rag-0.1"
+      }
+    ]
+  },
+  "plan_versions": [
+    {
+      "id": 1,
+      "version": 1,
+      "status": "approved"
+    }
+  ],
+  "progress_reports": [],
+  "validations": [
+    {
+      "id": 1,
+      "decision": "approve",
+      "reviewer_role": "case_manager",
+      "target_id": 1,
+      "edits": {
+        "recipient_id": "T-03"
+      },
+      "case_id": "CASE-2026-002",
+      "reviewer_id": "CM-01",
+      "lock": 1,
+      "target_type": "questionnaire",
+      "reason": "",
+      "created_at": "2026-11-21T09:00:00Z"
+    },
+    {
+      "id": 2,
+      "decision": "approve",
+      "reviewer_role": "case_manager",
+      "target_id": null,
+      "edits": {},
+      "case_id": "CASE-2026-002",
+      "reviewer_id": "CM-01",
+      "lock": 2,
+      "target_type": "case",
+      "reason": "",
+      "created_at": "2026-11-27T09:00:00Z"
+    },
+    {
+      "id": 3,
+      "decision": "approve",
+      "reviewer_role": "case_manager",
+      "target_id": 1,
+      "edits": {},
+      "case_id": "CASE-2026-002",
+      "reviewer_id": "CM-01",
+      "lock": 3,
+      "target_type": "plan",
+      "reason": "",
+      "created_at": "2026-12-02T09:00:00Z"
+    }
+  ]
+}

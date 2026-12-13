@@ -1,0 +1,1069 @@
+{
+  "outputs": {
+    "agent1": {
+      "$defs": {
+        "Indicators": {
+          "additionalProperties": true,
+          "properties": {
+            "attendance_rate": {
+              "maximum": 100,
+              "minimum": 0,
+              "title": "Attendance Rate",
+              "type": "number"
+            },
+            "math_score": {
+              "maximum": 20,
+              "minimum": 0,
+              "title": "Math Score",
+              "type": "number"
+            }
+          },
+          "required": [
+            "attendance_rate",
+            "math_score"
+          ],
+          "title": "Indicators",
+          "type": "object"
+        },
+        "Signal": {
+          "additionalProperties": true,
+          "properties": {
+            "signal": {
+              "title": "Signal",
+              "type": "string"
+            },
+            "source": {
+              "title": "Source",
+              "type": "string"
+            },
+            "evidence": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Evidence"
+            }
+          },
+          "required": [
+            "signal",
+            "source"
+          ],
+          "title": "Signal",
+          "type": "object"
+        },
+        "SituationReport": {
+          "additionalProperties": true,
+          "properties": {
+            "signal_detected": {
+              "title": "Signal Detected",
+              "type": "boolean"
+            },
+            "indicators": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Indicators"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "signals": {
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/Signal"
+              },
+              "title": "Signals",
+              "type": "array"
+            },
+            "categories": {
+              "default": [],
+              "items": {
+                "enum": [
+                  "LEARNING_SUPPORT",
+                  "ATTENDANCE_ACCESS",
+                  "SOCIAL_WELLBEING",
+                  "ACCESSIBILITY"
+                ],
+                "type": "string"
+              },
+              "title": "Categories",
+              "type": "array"
+            }
+          },
+          "required": [
+            "signal_detected"
+          ],
+          "title": "SituationReport",
+          "type": "object"
+        },
+        "Survey": {
+          "additionalProperties": true,
+          "properties": {
+            "to": {
+              "enum": [
+                "family",
+                "teacher",
+                "staff"
+              ],
+              "title": "To",
+              "type": "string"
+            },
+            "questions": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "title": "Questions",
+              "type": "array"
+            }
+          },
+          "required": [
+            "to",
+            "questions"
+          ],
+          "title": "Survey",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "situation_report": {
+          "$ref": "#/$defs/SituationReport"
+        },
+        "surveys": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Survey"
+          },
+          "title": "Surveys",
+          "type": "array"
+        }
+      },
+      "required": [
+        "situation_report"
+      ],
+      "title": "Agent1Output",
+      "type": "object"
+    },
+    "agent2": {
+      "$defs": {
+        "BarrierReport": {
+          "additionalProperties": true,
+          "properties": {
+            "confirmed": {
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/Confirmed"
+              },
+              "title": "Confirmed",
+              "type": "array"
+            },
+            "hypotheses": {
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/Hypothesis"
+              },
+              "title": "Hypotheses",
+              "type": "array"
+            },
+            "unknown": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Unknown",
+              "type": "array"
+            },
+            "missing_info": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Missing Info",
+              "type": "array"
+            },
+            "contradictions": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Contradictions",
+              "type": "array"
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Confidence"
+            },
+            "schema_ok": {
+              "default": true,
+              "title": "Schema Ok",
+              "type": "boolean"
+            }
+          },
+          "title": "BarrierReport",
+          "type": "object"
+        },
+        "Confirmed": {
+          "additionalProperties": true,
+          "properties": {
+            "factor": {
+              "enum": [
+                "pedagogical",
+                "accessibility",
+                "school_environment",
+                "transport",
+                "socio_economic",
+                "other"
+              ],
+              "title": "Factor",
+              "type": "string"
+            },
+            "source": {
+              "title": "Source",
+              "type": "string"
+            }
+          },
+          "required": [
+            "factor",
+            "source"
+          ],
+          "title": "Confirmed",
+          "type": "object"
+        },
+        "Hypothesis": {
+          "additionalProperties": true,
+          "properties": {
+            "factor": {
+              "enum": [
+                "pedagogical",
+                "accessibility",
+                "school_environment",
+                "transport",
+                "socio_economic",
+                "other"
+              ],
+              "title": "Factor",
+              "type": "string"
+            },
+            "reason": {
+              "title": "Reason",
+              "type": "string"
+            },
+            "status": {
+              "const": "unconfirmed",
+              "default": "unconfirmed",
+              "title": "Status",
+              "type": "string"
+            }
+          },
+          "required": [
+            "factor",
+            "reason"
+          ],
+          "title": "Hypothesis",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "barrier_report": {
+          "$ref": "#/$defs/BarrierReport"
+        }
+      },
+      "required": [
+        "barrier_report"
+      ],
+      "title": "Agent2Output",
+      "type": "object"
+    },
+    "agent3": {
+      "$defs": {
+        "Action": {
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "what": {
+              "title": "What",
+              "type": "string"
+            },
+            "owner": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Owner"
+            },
+            "due": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Due"
+            },
+            "success_criteria": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Success Criteria"
+            }
+          },
+          "required": [
+            "id",
+            "what"
+          ],
+          "title": "Action",
+          "type": "object"
+        },
+        "Plan": {
+          "additionalProperties": true,
+          "properties": {
+            "objectives": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Objectives",
+              "type": "array"
+            },
+            "actions": {
+              "items": {
+                "$ref": "#/$defs/Action"
+              },
+              "minItems": 1,
+              "title": "Actions",
+              "type": "array"
+            }
+          },
+          "required": [
+            "actions"
+          ],
+          "title": "Plan",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/Plan"
+        }
+      },
+      "required": [
+        "plan"
+      ],
+      "title": "Agent3Output",
+      "type": "object"
+    },
+    "agent4": {
+      "$defs": {
+        "Match": {
+          "additionalProperties": true,
+          "properties": {
+            "resource_id": {
+              "title": "Resource Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "why": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Why"
+            },
+            "access_conditions": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Access Conditions"
+            },
+            "contact": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Contact"
+            }
+          },
+          "required": [
+            "resource_id",
+            "name"
+          ],
+          "title": "Match",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "matches": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Match"
+          },
+          "title": "Matches",
+          "type": "array"
+        },
+        "unmet_needs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Unmet Needs",
+          "type": "array"
+        }
+      },
+      "title": "Agent4Output",
+      "type": "object"
+    },
+    "validator": {
+      "$defs": {
+        "Validation": {
+          "additionalProperties": true,
+          "properties": {
+            "passed": {
+              "title": "Passed",
+              "type": "boolean"
+            },
+            "issues": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Issues",
+              "type": "array"
+            }
+          },
+          "required": [
+            "passed"
+          ],
+          "title": "Validation",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "validation": {
+          "$ref": "#/$defs/Validation"
+        }
+      },
+      "required": [
+        "validation"
+      ],
+      "title": "ValidatorOutput",
+      "type": "object"
+    },
+    "agent6": {
+      "$defs": {
+        "ProgressReport": {
+          "additionalProperties": true,
+          "properties": {
+            "attendance_change": {
+              "title": "Attendance Change",
+              "type": "number"
+            },
+            "math_change": {
+              "title": "Math Change",
+              "type": "number"
+            },
+            "actions_done": {
+              "title": "Actions Done",
+              "type": "string"
+            },
+            "proposal": {
+              "enum": [
+                "maintain",
+                "adapt",
+                "reassess",
+                "close"
+              ],
+              "title": "Proposal",
+              "type": "string"
+            },
+            "summary": {
+              "title": "Summary",
+              "type": "string"
+            }
+          },
+          "required": [
+            "attendance_change",
+            "math_change",
+            "actions_done",
+            "proposal",
+            "summary"
+          ],
+          "title": "ProgressReport",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "progress_report": {
+          "$ref": "#/$defs/ProgressReport"
+        }
+      },
+      "required": [
+        "progress_report"
+      ],
+      "title": "Agent6Output",
+      "type": "object"
+    }
+  },
+  "inputs": {
+    "survey_lock": {
+      "$defs": {
+        "Survey": {
+          "additionalProperties": true,
+          "properties": {
+            "to": {
+              "enum": [
+                "family",
+                "teacher",
+                "staff"
+              ],
+              "title": "To",
+              "type": "string"
+            },
+            "questions": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "title": "Questions",
+              "type": "array"
+            }
+          },
+          "required": [
+            "to",
+            "questions"
+          ],
+          "title": "Survey",
+          "type": "object"
+        }
+      },
+      "additionalProperties": true,
+      "properties": {
+        "action": {
+          "enum": [
+            "approve",
+            "edit",
+            "reject"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "surveys": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Survey"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Surveys"
+        },
+        "comment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comment"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "SurveyDecision",
+      "type": "object"
+    },
+    "wait_responses": {
+      "properties": {
+        "family": {
+          "default": null,
+          "title": "Family"
+        },
+        "teacher": {
+          "default": null,
+          "title": "Teacher"
+        },
+        "staff": {
+          "default": null,
+          "title": "Staff"
+        }
+      },
+      "title": "SurveyResponses",
+      "type": "object"
+    },
+    "cause_lock": {
+      "$defs": {
+        "BarrierReport": {
+          "additionalProperties": true,
+          "properties": {
+            "confirmed": {
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/Confirmed"
+              },
+              "title": "Confirmed",
+              "type": "array"
+            },
+            "hypotheses": {
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/Hypothesis"
+              },
+              "title": "Hypotheses",
+              "type": "array"
+            },
+            "unknown": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Unknown",
+              "type": "array"
+            },
+            "missing_info": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Missing Info",
+              "type": "array"
+            },
+            "contradictions": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Contradictions",
+              "type": "array"
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Confidence"
+            },
+            "schema_ok": {
+              "default": true,
+              "title": "Schema Ok",
+              "type": "boolean"
+            }
+          },
+          "title": "BarrierReport",
+          "type": "object"
+        },
+        "Confirmed": {
+          "additionalProperties": true,
+          "properties": {
+            "factor": {
+              "enum": [
+                "pedagogical",
+                "accessibility",
+                "school_environment",
+                "transport",
+                "socio_economic",
+                "other"
+              ],
+              "title": "Factor",
+              "type": "string"
+            },
+            "source": {
+              "title": "Source",
+              "type": "string"
+            }
+          },
+          "required": [
+            "factor",
+            "source"
+          ],
+          "title": "Confirmed",
+          "type": "object"
+        },
+        "Hypothesis": {
+          "additionalProperties": true,
+          "properties": {
+            "factor": {
+              "enum": [
+                "pedagogical",
+                "accessibility",
+                "school_environment",
+                "transport",
+                "socio_economic",
+                "other"
+              ],
+              "title": "Factor",
+              "type": "string"
+            },
+            "reason": {
+              "title": "Reason",
+              "type": "string"
+            },
+            "status": {
+              "const": "unconfirmed",
+              "default": "unconfirmed",
+              "title": "Status",
+              "type": "string"
+            }
+          },
+          "required": [
+            "factor",
+            "reason"
+          ],
+          "title": "Hypothesis",
+          "type": "object"
+        }
+      },
+      "additionalProperties": true,
+      "properties": {
+        "action": {
+          "enum": [
+            "validate",
+            "correct",
+            "request_more"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "barrier_report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BarrierReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "comment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comment"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "CauseDecision",
+      "type": "object"
+    },
+    "plan_lock": {
+      "$defs": {
+        "Action": {
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "what": {
+              "title": "What",
+              "type": "string"
+            },
+            "owner": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Owner"
+            },
+            "due": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Due"
+            },
+            "success_criteria": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Success Criteria"
+            }
+          },
+          "required": [
+            "id",
+            "what"
+          ],
+          "title": "Action",
+          "type": "object"
+        },
+        "Plan": {
+          "additionalProperties": true,
+          "properties": {
+            "objectives": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Objectives",
+              "type": "array"
+            },
+            "actions": {
+              "items": {
+                "$ref": "#/$defs/Action"
+              },
+              "minItems": 1,
+              "title": "Actions",
+              "type": "array"
+            }
+          },
+          "required": [
+            "actions"
+          ],
+          "title": "Plan",
+          "type": "object"
+        }
+      },
+      "additionalProperties": true,
+      "properties": {
+        "action": {
+          "enum": [
+            "approve",
+            "modify",
+            "reject"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Plan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "comment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comment"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "PlanDecision",
+      "type": "object"
+    },
+    "wait_followup": {
+      "$defs": {
+        "ActionUpdate": {
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "planned",
+                "in_progress",
+                "done",
+                "delayed",
+                "not_available",
+                "cancelled"
+              ],
+              "title": "Status",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "status"
+          ],
+          "title": "ActionUpdate",
+          "type": "object"
+        },
+        "Indicators": {
+          "additionalProperties": true,
+          "properties": {
+            "attendance_rate": {
+              "maximum": 100,
+              "minimum": 0,
+              "title": "Attendance Rate",
+              "type": "number"
+            },
+            "math_score": {
+              "maximum": 20,
+              "minimum": 0,
+              "title": "Math Score",
+              "type": "number"
+            }
+          },
+          "required": [
+            "attendance_rate",
+            "math_score"
+          ],
+          "title": "Indicators",
+          "type": "object"
+        }
+      },
+      "additionalProperties": true,
+      "properties": {
+        "indicators": {
+          "$ref": "#/$defs/Indicators"
+        },
+        "actions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ActionUpdate"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "new_signals": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "New Signals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "indicators"
+      ],
+      "title": "FollowupData",
+      "type": "object"
+    },
+    "followup_lock": {
+      "additionalProperties": true,
+      "properties": {
+        "action": {
+          "enum": [
+            "maintain",
+            "adapt",
+            "reassess",
+            "close"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "comment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comment"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "FollowupDecision",
+      "type": "object"
+    }
+  }
+}

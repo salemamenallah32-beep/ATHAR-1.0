@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "first_name": {
+      "description": "Stocké dans le coffre d'identité, jamais envoyé aux agents",
+      "title": "First Name",
+      "type": "string"
+    },
+    "last_name": {
+      "title": "Last Name",
+      "type": "string"
+    },
+    "grade": {
+      "examples": [
+        "L2 Gestion"
+      ],
+      "title": "Grade",
+      "type": "string"
+    },
+    "campus": {
+      "examples": [
+        "Tunis"
+      ],
+      "title": "Campus",
+      "type": "string"
+    },
+    "language": {
+      "default": "fr",
+      "enum": [
+        "fr",
+        "ar",
+        "darja",
+        "en"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "consents": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "description": "Consentement par source de données",
+      "title": "Consents",
+      "type": "object"
+    }
+  },
+  "required": [
+    "first_name",
+    "last_name",
+    "grade",
+    "campus"
+  ],
+  "title": "StudentCreate",
+  "type": "object"
+}

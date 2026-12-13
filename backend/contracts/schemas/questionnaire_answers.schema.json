@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "Answer": {
+      "additionalProperties": false,
+      "properties": {
+        "question_id": {
+          "title": "Question Id",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "dont_know": {
+          "default": false,
+          "title": "Dont Know",
+          "type": "boolean"
+        },
+        "prefer_not_to_answer": {
+          "default": false,
+          "title": "Prefer Not To Answer",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "question_id"
+      ],
+      "title": "Answer",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "POST /questionnaires/{id}/answers",
+  "properties": {
+    "respondent_label": {
+      "examples": [
+        "family",
+        "teacher:T-12"
+      ],
+      "title": "Respondent Label",
+      "type": "string"
+    },
+    "answers": {
+      "items": {
+        "$ref": "#/$defs/Answer"
+      },
+      "title": "Answers",
+      "type": "array"
+    }
+  },
+  "required": [
+    "respondent_label",
+    "answers"
+  ],
+  "title": "QuestionnaireAnswersIn",
+  "type": "object"
+}

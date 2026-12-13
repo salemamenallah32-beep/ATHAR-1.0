@@ -1,0 +1,18 @@
+{
+  "additionalProperties": false,
+  "description": "PUT /me/consents (famille / étudiant). Retirer 'surveys' gèle les questionnaires.",
+  "properties": {
+    "consents": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "title": "Consents",
+      "type": "object"
+    }
+  },
+  "required": [
+    "consents"
+  ],
+  "title": "ConsentUpdate",
+  "type": "object"
+}

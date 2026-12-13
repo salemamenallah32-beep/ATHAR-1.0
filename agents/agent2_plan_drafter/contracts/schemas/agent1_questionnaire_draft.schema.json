@@ -1,0 +1,110 @@
+{
+  "$defs": {
+    "Question": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "examples": [
+            "q1"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "answer_type": {
+          "enum": [
+            "single_choice",
+            "multi_choice",
+            "scale",
+            "free_text",
+            "yes_no"
+          ],
+          "title": "Answer Type",
+          "type": "string"
+        },
+        "options": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "allow_dont_know": {
+          "default": true,
+          "title": "Allow Dont Know",
+          "type": "boolean"
+        },
+        "allow_prefer_not_to_answer": {
+          "default": true,
+          "title": "Allow Prefer Not To Answer",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "answer_type"
+      ],
+      "title": "Question",
+      "type": "object"
+    },
+    "RespondentType": {
+      "enum": [
+        "family",
+        "teacher",
+        "support_staff",
+        "student"
+      ],
+      "title": "RespondentType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Sortie Agent 1, phase 3. POST /cases/{case_id}/questionnaires -> statut draft, attend verrou 1",
+  "properties": {
+    "respondent_type": {
+      "$ref": "#/$defs/RespondentType"
+    },
+    "language": {
+      "default": "fr",
+      "enum": [
+        "fr",
+        "ar",
+        "darja",
+        "en"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "purpose": {
+      "description": "Pourquoi ce questionnaire, lié aux signaux",
+      "title": "Purpose",
+      "type": "string"
+    },
+    "questions": {
+      "items": {
+        "$ref": "#/$defs/Question"
+      },
+      "maxItems": 15,
+      "minItems": 1,
+      "title": "Questions",
+      "type": "array"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "respondent_type",
+    "purpose",
+    "questions",
+    "model_version"
+  ],
+  "title": "QuestionnaireDraftIn",
+  "type": "object"
+}

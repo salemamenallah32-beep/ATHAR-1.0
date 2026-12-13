@@ -1,0 +1,492 @@
+[
+ {
+  "resource_id": "RES-001",
+  "backend_resource_id": 1,
+  "resource_name": "Tutorat entre pairs du campus",
+  "resource_type": "EDUCATIONAL_RESOURCE",
+  "expert_domain": "LEARNING_SUPPORT",
+  "qualifications": [],
+  "location": "Tunis",
+  "governorate": "Tunis",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "FR",
+   "AR"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "pedagogical",
+   "learning",
+   "math",
+   "tutoring",
+   "learning"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Tutorat entre pairs du campus - eligibility: Tous les étudiants inscrits (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-002",
+  "backend_resource_id": 2,
+  "resource_name": "Atelier méthodologie et examens",
+  "resource_type": "EDUCATIONAL_RESOURCE",
+  "expert_domain": "LEARNING_SUPPORT",
+  "qualifications": [],
+  "location": "Tunis",
+  "governorate": "Tunis",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "FR"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "pedagogical",
+   "learning",
+   "math",
+   "tutoring",
+   "learning"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Atelier méthodologie et examens - eligibility: L1 et L2 (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-003",
+  "backend_resource_id": 3,
+  "resource_name": "Cours de soutien en mathématiques (association de quartier)",
+  "resource_type": "EDUCATIONAL_RESOURCE",
+  "expert_domain": "LEARNING_SUPPORT",
+  "qualifications": [],
+  "location": "Ariana",
+  "governorate": "Ariana",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "FR",
+   "AR",
+   "DARJA"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "pedagogical",
+   "learning",
+   "math",
+   "tutoring",
+   "learning"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Cours de soutien en mathématiques (association de quartier) - eligibility: Gratuit, sur inscription (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-004",
+  "backend_resource_id": 4,
+  "resource_name": "Abonnement de transport étudiant subventionné",
+  "resource_type": "PUBLIC_SERVICE",
+  "expert_domain": "SOCIAL_SUPPORT",
+  "qualifications": [],
+  "location": "Tunis",
+  "governorate": "Tunis",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "AR",
+   "FR"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "transport",
+   "attendance",
+   "attendance_access"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Abonnement de transport étudiant subventionné - eligibility: Étudiants boursiers ou domicile > 10 km (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-005",
+  "backend_resource_id": 5,
+  "resource_name": "Navette inter-campus",
+  "resource_type": "PUBLIC_SERVICE",
+  "expert_domain": "SOCIAL_SUPPORT",
+  "qualifications": [],
+  "location": "Ariana",
+  "governorate": "Ariana",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "AR",
+   "FR"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "transport",
+   "attendance",
+   "attendance_access"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Navette inter-campus - eligibility: Étudiants inscrits à Ariana (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-006",
+  "backend_resource_id": 6,
+  "resource_name": "Aménagement d'emploi du temps (scolarité)",
+  "resource_type": "EDUCATIONAL_RESOURCE",
+  "expert_domain": "SOCIAL_SUPPORT",
+  "qualifications": [],
+  "location": "Tunis",
+  "governorate": "Tunis",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "FR"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "pedagogical",
+   "learning",
+   "math",
+   "tutoring",
+   "attendance_access"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Aménagement d'emploi du temps (scolarité) - eligibility: Sur demande motivée (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-007",
+  "backend_resource_id": 7,
+  "resource_name": "Bureau des bourses et aides sociales",
+  "resource_type": "PUBLIC_SERVICE",
+  "expert_domain": "SOCIAL_SUPPORT",
+  "qualifications": [],
+  "location": "Tunis",
+  "governorate": "Tunis",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "AR",
+   "FR"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "socio_economic",
+   "fees",
+   "financial",
+   "social_wellbeing"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Bureau des bourses et aides sociales - eligibility: Revenu familial sous le plafond (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-008",
+  "backend_resource_id": 8,
+  "resource_name": "Fonds d'urgence étudiant",
+  "resource_type": "PUBLIC_SERVICE",
+  "expert_domain": "SOCIAL_SUPPORT",
+  "qualifications": [],
+  "location": "Tunis",
+  "governorate": "Tunis",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "AR",
+   "FR"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "socio_economic",
+   "fees",
+   "financial",
+   "social_wellbeing"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Fonds d'urgence étudiant - eligibility: Situation financière soudaine, dossier simplifié (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-009",
+  "backend_resource_id": 9,
+  "resource_name": "Restaurant universitaire à tarif réduit",
+  "resource_type": "ORGANIZATION",
+  "expert_domain": "SOCIAL_SUPPORT",
+  "qualifications": [],
+  "location": "Tunis",
+  "governorate": "Tunis",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "AR",
+   "FR"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "socio_economic",
+   "wellbeing",
+   "social_wellbeing"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Restaurant universitaire à tarif réduit - eligibility: Étudiants boursiers (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-010",
+  "backend_resource_id": 10,
+  "resource_name": "Cellule d'écoute psychologique",
+  "resource_type": "ORGANIZATION",
+  "expert_domain": "PSYCHOLOGICAL_SUPPORT",
+  "qualifications": [],
+  "location": "Tunis",
+  "governorate": "Tunis",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "AR",
+   "FR",
+   "DARJA"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "wellbeing",
+   "social_wellbeing"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Cellule d'écoute psychologique - eligibility: Gratuit, confidentiel (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-011",
+  "backend_resource_id": 11,
+  "resource_name": "Association d'entraide étudiante",
+  "resource_type": "ORGANIZATION",
+  "expert_domain": "SOCIAL_SUPPORT",
+  "qualifications": [],
+  "location": "Ariana",
+  "governorate": "Ariana",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "AR",
+   "DARJA"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "socio_economic",
+   "wellbeing",
+   "social_wellbeing"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Association d'entraide étudiante - eligibility: Ouvert à tous (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-012",
+  "backend_resource_id": 12,
+  "resource_name": "Cellule handicap et accessibilité",
+  "resource_type": "PUBLIC_SERVICE",
+  "expert_domain": "EDUCATIONAL_INCLUSION",
+  "qualifications": [],
+  "location": "Tunis",
+  "governorate": "Tunis",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "FR",
+   "AR"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "accessibility",
+   "vision",
+   "accessibility"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Cellule handicap et accessibilité - eligibility: Sur avis d'un professionnel qualifié (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-013",
+  "backend_resource_id": 13,
+  "resource_name": "Consultation ophtalmologique solidaire",
+  "resource_type": "ORGANIZATION",
+  "expert_domain": "SCHOOL_HEALTH",
+  "qualifications": [],
+  "location": "Tunis",
+  "governorate": "Tunis",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "AR",
+   "FR"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "wellbeing",
+   "accessibility"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Consultation ophtalmologique solidaire - eligibility: Étudiants, tarif solidaire (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-014",
+  "backend_resource_id": 14,
+  "resource_name": "Tiers temps et supports agrandis aux examens",
+  "resource_type": "PUBLIC_SERVICE",
+  "expert_domain": "EDUCATIONAL_INCLUSION",
+  "qualifications": [],
+  "location": "Tunis",
+  "governorate": "Tunis",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "FR"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "accessibility",
+   "vision",
+   "accessibility",
+   "learning"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Tiers temps et supports agrandis aux examens - eligibility: Après évaluation spécialisée (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ },
+ {
+  "resource_id": "RES-015",
+  "backend_resource_id": 15,
+  "resource_name": "Job étudiant compatible avec les cours",
+  "resource_type": "PUBLIC_SERVICE",
+  "expert_domain": "SOCIAL_SUPPORT",
+  "qualifications": [],
+  "location": "Tunis",
+  "governorate": "Tunis",
+  "service_modality": "IN_PERSON",
+  "languages": [
+   "AR",
+   "FR"
+  ],
+  "availability": {
+   "availability_status": "AVAILABLE",
+   "available_slots": []
+  },
+  "supported_needs": [
+   "socio_economic",
+   "fees",
+   "financial",
+   "social_wellbeing",
+   "attendance_access"
+  ],
+  "target_age_groups": [],
+  "resource_description": "Job étudiant compatible avec les cours - eligibility: Max 10 h/semaine (sample data)",
+  "contact_information": "contact@exemple.tn",
+  "official_website": null,
+  "verification_status": "VERIFIED",
+  "verification_source": "ATHAR demo seed (synthetic)",
+  "last_verified_date": null,
+  "human_verification_required": true
+ }
+]

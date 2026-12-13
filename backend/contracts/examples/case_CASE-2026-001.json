@@ -1,0 +1,39 @@
+{
+  "support_classes": [],
+  "student_id": "STU-0001",
+  "status": "new_case",
+  "missing_information": [],
+  "summary": "",
+  "opening_source": "agent1",
+  "survey_rounds": 0,
+  "updated_at": "2026-12-12T15:52:26.936434Z",
+  "closure_reason": null,
+  "priority": "medium",
+  "id": "CASE-2026-001",
+  "classification": [],
+  "needs_investigation": false,
+  "opening_reason": "Hausse des absences du lundi et du vendredi depuis 6 semaines",
+  "owner": "CM-01",
+  "created_at": "2026-12-11T09:00:00Z",
+  "closed_at": null,
+  "student": {
+    "id": "STU-0001",
+    "language": "fr",
+    "created_at": "2026-12-12T15:52:26.651411Z",
+    "consents": {
+      "academic_records": true,
+      "surveys": true,
+      "family_contact": true
+    },
+    "grade": "L1 Gestion",
+    "campus": "Tunis"
+  },
+  "signals": [],
+  "questionnaires": [],
+  "factors": [],
+  "cause_analysis": null,
+  "plan": null,
+  "plan_versions": [],
+  "progress_reports": [],
+  "validations": []
+}

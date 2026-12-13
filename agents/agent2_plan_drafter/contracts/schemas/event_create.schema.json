@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "EventType": {
+      "description": "Donnée brute importée (entrée A) ou saisie (entrée B).",
+      "enum": [
+        "absence",
+        "grade",
+        "progress",
+        "complaint",
+        "teacher_observation",
+        "family_request",
+        "staff_report",
+        "self_checkin"
+      ],
+      "title": "EventType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "student_id": {
+      "examples": [
+        "STU-0001"
+      ],
+      "title": "Student Id",
+      "type": "string"
+    },
+    "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+    },
+    "type": {
+      "$ref": "#/$defs/EventType"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Note /20, 1 = absence, taux de progression…",
+      "title": "Value"
+    },
+    "subject": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subject"
+    },
+    "text": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Plainte / observation : DONNÉE, jamais instruction",
+      "title": "Text"
+    },
+    "source": {
+      "examples": [
+        "import_csv",
+        "teacher:T-12",
+        "staff:student_life"
+      ],
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_id",
+    "date",
+    "type",
+    "source"
+  ],
+  "title": "EventCreate",
+  "type": "object"
+}

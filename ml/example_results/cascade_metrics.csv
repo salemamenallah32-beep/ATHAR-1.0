@@ -1,0 +1,4 @@
+,prévalence,précision,rappel,F1,TP,FP,FN
+learning_disorder,0.192,0.858,0.687,0.763,103.0,17.0,47.0
+psychological,0.123,0.695,0.688,0.691,66.0,29.0,30.0
+critical_social,0.172,0.882,0.667,0.759,90.0,12.0,45.0

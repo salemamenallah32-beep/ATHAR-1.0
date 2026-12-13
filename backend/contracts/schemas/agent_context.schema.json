@@ -1,0 +1,135 @@
+{
+  "$defs": {
+    "CaseStatus": {
+      "description": "Statut du cas = état du graphe LangGraph (M5).",
+      "enum": [
+        "new_case",
+        "routine_monitoring",
+        "needs_investigation",
+        "survey_pending_approval",
+        "surveys_sent",
+        "incomplete_responses",
+        "responses_complete",
+        "cause_analysis_pending",
+        "planning",
+        "plan_pending_approval",
+        "active",
+        "follow_up_review",
+        "closed"
+      ],
+      "title": "CaseStatus",
+      "type": "string"
+    }
+  },
+  "description": "Paquet pseudonymisé que l'orchestrateur (M5) passe aux agents. Aucun nom.",
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "student_id": {
+      "title": "Student Id",
+      "type": "string"
+    },
+    "grade": {
+      "title": "Grade",
+      "type": "string"
+    },
+    "campus": {
+      "title": "Campus",
+      "type": "string"
+    },
+    "language": {
+      "title": "Language",
+      "type": "string"
+    },
+    "consents": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "title": "Consents",
+      "type": "object"
+    },
+    "status": {
+      "$ref": "#/$defs/CaseStatus"
+    },
+    "events": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "signals": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Signals",
+      "type": "array"
+    },
+    "classification": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Classification",
+      "type": "array"
+    },
+    "questionnaires": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Questionnaires",
+      "type": "array"
+    },
+    "factors": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Factors",
+      "type": "array"
+    },
+    "current_plan": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Current Plan"
+    },
+    "progress_reports": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Progress Reports",
+      "type": "array"
+    }
+  },
+  "required": [
+    "case_id",
+    "student_id",
+    "grade",
+    "campus",
+    "language",
+    "consents",
+    "status",
+    "events",
+    "signals",
+    "classification",
+    "questionnaires",
+    "factors",
+    "current_plan",
+    "progress_reports"
+  ],
+  "title": "AgentContext",
+  "type": "object"
+}

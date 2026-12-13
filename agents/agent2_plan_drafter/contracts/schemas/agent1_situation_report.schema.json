@@ -1,0 +1,224 @@
+{
+  "$defs": {
+    "ClassScore": {
+      "additionalProperties": false,
+      "properties": {
+        "support_class": {
+          "$ref": "#/$defs/SupportClass"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "justification": {
+          "title": "Justification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "support_class",
+        "confidence",
+        "justification"
+      ],
+      "title": "ClassScore",
+      "type": "object"
+    },
+    "Priority": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "urgent"
+      ],
+      "title": "Priority",
+      "type": "string"
+    },
+    "SignalIn": {
+      "additionalProperties": false,
+      "properties": {
+        "indicator": {
+          "examples": [
+            "absence_rate_mon_fri"
+          ],
+          "title": "Indicator",
+          "type": "string"
+        },
+        "description": {
+          "examples": [
+            "Les absences du lundi et du vendredi passent de 5 % à 40 % en 6 semaines"
+          ],
+          "title": "Description",
+          "type": "string"
+        },
+        "value_before": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Before"
+        },
+        "value_after": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value After"
+        },
+        "support_class": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SupportClass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "indicator",
+        "description",
+        "sources"
+      ],
+      "title": "SignalIn",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Toute affirmation cite sa source.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "event",
+            "questionnaire_answer",
+            "observation",
+            "record",
+            "factor",
+            "resource"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref_id": {
+          "description": "Id de l'élément cité, ex. '42' (event) ou 'Q3:q2' (réponse)",
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "excerpt": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Extrait court, sans nom propre",
+          "title": "Excerpt"
+        }
+      },
+      "required": [
+        "kind",
+        "ref_id"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "SupportClass": {
+      "description": "Les 4 classes de besoin (Agent 1, multi-label).",
+      "enum": [
+        "learning",
+        "attendance_access",
+        "social_wellbeing",
+        "accessibility"
+      ],
+      "title": "SupportClass",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Sortie Agent 1, phase 2. POST /cases/{case_id}/situation-report",
+  "properties": {
+    "no_signal": {
+      "default": false,
+      "description": "True -> le cas passe en routine_monitoring",
+      "title": "No Signal",
+      "type": "boolean"
+    },
+    "signals": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SignalIn"
+      },
+      "title": "Signals",
+      "type": "array"
+    },
+    "classes": {
+      "default": [],
+      "description": "Multi-label, avec confiance par classe",
+      "items": {
+        "$ref": "#/$defs/ClassScore"
+      },
+      "title": "Classes",
+      "type": "array"
+    },
+    "needs_investigation": {
+      "default": true,
+      "description": "Info insuffisante -> questionnaires",
+      "title": "Needs Investigation",
+      "type": "boolean"
+    },
+    "missing_information": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "proposed_priority": {
+      "$ref": "#/$defs/Priority",
+      "default": "medium"
+    },
+    "summary": {
+      "default": "",
+      "title": "Summary",
+      "type": "string"
+    },
+    "model_version": {
+      "examples": [
+        "agent1-xgb-0.1"
+      ],
+      "title": "Model Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "model_version"
+  ],
+  "title": "SituationReportIn",
+  "type": "object"
+}

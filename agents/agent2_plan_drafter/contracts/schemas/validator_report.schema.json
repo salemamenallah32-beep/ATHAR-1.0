@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "LLMCoherence": {
+      "additionalProperties": false,
+      "properties": {
+        "coherent": {
+          "title": "Coherent",
+          "type": "boolean"
+        },
+        "suggestions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Suggestions",
+          "type": "array"
+        },
+        "model_version": {
+          "title": "Model Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "coherent",
+        "model_version"
+      ],
+      "title": "LLMCoherence",
+      "type": "object"
+    },
+    "ValidationCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "examples": [
+            "R2_owner_and_due_date"
+          ],
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "action_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Id"
+        }
+      },
+      "required": [
+        "rule_id",
+        "passed",
+        "message"
+      ],
+      "title": "ValidationCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "POST /plans/{plan_id}/validation-report (si le validateur tourne hors backend)",
+  "properties": {
+    "verdict": {
+      "enum": [
+        "valid",
+        "needs_revision"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/ValidationCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "llm_coherence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LLMCoherence"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "verdict",
+    "checks"
+  ],
+  "title": "PlanValidationReportIn",
+  "type": "object"
+}
