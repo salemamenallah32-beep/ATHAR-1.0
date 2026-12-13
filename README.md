@@ -2,9 +2,7 @@
 
 **Hackathon Dauphine Tunis 2026 · AI for Inclusion · EY × UNDP**
 
-ATHAR is an early-support intelligence system designed to help schools detect possible signs of disengagement, investigate support needs, coordinate personalized interventions, and monitor progress.
-
-It supports qualified professionals; it does not diagnose students or make sensitive decisions autonomously.
+ATHAR is an early-support intelligence system designed to help schools detect possible signs of disengagement, investigate support needs, coordinate personalized interventions, and monitor progress. It supports qualified professionals; it does not diagnose students or make sensitive decisions autonomously.
 
 ---
 
@@ -37,19 +35,19 @@ ATHAR combines Machine Learning screening, specialized AI agents, resource match
 
 **Core principle:** AI identifies potential support needs and proposes actions. Authorized people remain responsible for sensitive recommendations and decisions.
 
+---
+
 ## Problem
 
-A student may gradually disengage from school due to repeated absences, declining academic performance, learning difficulties, accessibility barriers, transportation issues, or social challenges.
-
-These signals can be fragmented across school records, teachers, families, and support staff.
+A student may gradually disengage from school due to repeated absences, declining academic performance, learning difficulties, accessibility barriers, transportation issues, or social challenges. These signals can be fragmented across school records, teachers, families, and support staff.
 
 ATHAR addresses the challenge:
 
 > How can fragmented educational signals be transformed into explainable, personalized, and human-supervised support?
 
-## Solution
+---
 
-ATHAR follows an end-to-end support workflow:
+## Solution
 
 1. Screen educational indicators for possible risk signals.
 2. Create or update a pseudonymous case.
@@ -66,48 +64,28 @@ ATHAR follows an end-to-end support workflow:
 
 ```mermaid
 flowchart TD
-    A["Educational Data: Attendance · Grades · Progress · Reports"]
-    B["Data Validation"]
-    C["Pseudonymization & Feature Engineering"]
-    D["ML Screening"]
-    E["ATHAR Case"]
-    F["LangGraph Orchestrator"]
+    A["Educational Data: Attendance · Grades · Progress · Reports"] --> B["Data Validation"]
+    B --> C["Pseudonymization & Feature Engineering"]
+    C --> D["ML Screening"]
+    D --> E["ATHAR Case"]
+    E --> F["LangGraph Orchestrator"]
 
-    G["Agent 1: Situation Analyzer & Survey Generator"]
-    H["Human Lock 1: Survey Approval"]
-    I["Agent 2: Cause Identification"]
-    J["Human Lock 2: Cause Validation"]
-    K["Agent 3: Support Planner"]
-    L["Agent 4: Expert & Resource Matcher (RAG)"]
-    M["Rules-based Plan Validator"]
-    N["Qualified Expert Review"]
-    O["Human Lock 3: Final Plan Approval"]
-    P["Support Activation"]
-    Q["Agent 5: Follow-up Evaluator"]
-    R["Human Lock 4: Maintain · Adapt · Close"]
-    S["Reject / Audit Event"]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    F --> G
-    G --> H
-    H --> I
-    I --> J
-    J --> K
-    K --> L
-    L --> M
-    M --> N
-    N --> O
-    O --> P
-    P --> Q
-    Q --> R
+    F --> G["Agent 1: Situation Analyzer & Survey Generator"]
+    G --> H["Human Lock 1: Survey Approval"]
+    H --> I["Agent 2: Cause Identification"]
+    I --> J["Human Lock 2: Cause Validation"]
+    J --> K["Agent 3: Support Planner"]
+    K --> L["Agent 4: Expert & Resource Matcher (RAG)"]
+    L --> M["Rules-based Plan Validator"]
+    M --> N["Qualified Expert Review"]
+    N --> O["Human Lock 3: Final Plan Approval"]
+    O --> P["Support Activation"]
+    P --> Q["Agent 5: Follow-up Evaluator"]
+    Q --> R["Human Lock 4: Maintain · Adapt · Close"]
 
     R -->|Adapt| K
     R -->|New signal| D
-    B -->|Invalid data| S
+    B -->|Invalid data| S["Reject / Audit Event"]
 ```
 
 ---
@@ -120,8 +98,8 @@ flowchart TD
 | Agent 1 — Situation Analyzer & Survey Generator | Summarize signals and prepare targeted questionnaires | Situation summary and questionnaire drafts |
 | Agent 2 — Cause Identification | Analyze stakeholder responses; separate facts, hypotheses, and unknowns | Structured cause analysis |
 | Agent 3 — Support Planner | Generate objectives, actions, owners, deadlines, and indicators | Support-plan draft |
-| Agent 4 — Expert & Resource Matcher | Match recommendations to resource records using criteria and compatibility | `MATCH_FOUND`, `PARTIAL_MATCH`, `NO_MATCH_FOUND`, or pending review |
-| Rules-based Plan Validator | Check mandatory plan requirements and business rules | `valid` or `needs_revision` with checks |
+| Agent 4 — Expert & Resource Matcher | Match recommendations to resource records using criteria and compatibility | MATCH_FOUND, PARTIAL_MATCH, NO_MATCH_FOUND, or pending review |
+| Rules-based Plan Validator | Check mandatory plan requirements and business rules | valid or needs_revision with checks |
 | Agent 5 — Follow-up Evaluator | Compare initial/current indicators and propose follow-up | Maintain, adapt, reassess, or propose closure |
 | LangGraph Orchestrator | Coordinate state, transitions, interruptions, and correction loops | Workflow state |
 
@@ -147,7 +125,7 @@ Its structured result includes matching status and rationale. A match is not a p
 
 ### Data Sources
 
-- Structured educational data: attendance, grades, and academic progression.
+- Structured educational data: attendance, grades, academic progression.
 - Authorized teacher, family, and school-support observations/reports.
 - Targeted questionnaires approved for distribution.
 
@@ -169,23 +147,7 @@ Case Workflow
 Agent Processing
 ```
 
-The backend is organized around relational entities such as:
-
-- Students (with identity separation)
-- Events
-- Cases
-- Signals
-- Questionnaires
-- Factors
-- Cause analyses
-- Plans
-- Actions
-- Resources
-- Matches
-- Progress reports
-- Users
-- Human validations
-- Audit logs
+The backend is organized around relational entities such as students (with identity separation), events, cases, signals, questionnaires, factors, cause analyses, plans, actions, resources, matches, progress reports, users, human validations, and audit logs.
 
 ---
 
@@ -199,9 +161,7 @@ The backend is organized around relational entities such as:
 | Lock 3 — Plan | Approve, modify, or reject the plan before activation |
 | Lock 4 — Follow-up | Decide to maintain, adapt, or close the case |
 
-The deterministic validator checks technical/business constraints.
-
-Human validation handles judgment and professional competence.
+The deterministic validator checks technical/business constraints. Human validation handles judgment and professional competence.
 
 ---
 
@@ -245,7 +205,7 @@ ATHAR/
 └── README.md
 ```
 
-*This tree reflects modules currently known from the repository context. Update it when the actual tree changes.*
+This tree reflects modules currently known from the repository context. Update it when the actual tree changes.
 
 ---
 
@@ -284,8 +244,6 @@ cd ATHAR
 
 ### Agent 3 Virtual Environment
 
-From the repository root:
-
 ```powershell
 cd agent3_support_planner
 
@@ -300,13 +258,13 @@ pip install -r requirements.txt
 
 ### Configure the Gemini API Key
 
-Create a `.env` file inside `agent3_support_planner/`:
+Create `agent3_support_planner/.env`:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-**Security note:** Never commit `.env` files or API keys.
+Never commit `.env` files or API keys.
 
 ---
 
@@ -370,7 +328,7 @@ Install dependencies from the dependency file present in this directory (e.g., `
 pip install -r requirements.txt
 ```
 
-Run the FastAPI application:
+Run the FastAPI app:
 
 ```powershell
 uvicorn app.main:app --reload
@@ -383,7 +341,7 @@ Default local server:
 - **Swagger UI:** http://127.0.0.1:8000/docs
 - **ReDoc:** http://127.0.0.1:8000/redoc
 
-*Confirm the backend's dependency filename and environment configuration from the backend directory before setting up a clean machine.*
+Confirm the backend's dependency filename and environment configuration from the backend directory before setting up a clean machine.
 
 ---
 
@@ -405,15 +363,13 @@ python agent4_expert_matcher/test_agent4.py
 
 ### Backend Tests
 
-Run from `athar-backend/`:
+From `athar-backend/`:
 
 ```powershell
 pytest
 ```
 
-Use synthetic or anonymized cases in tests.
-
-**Never use identifiable student data in test fixtures.**
+Use synthetic or anonymized cases in tests. Never use identifiable student data in test fixtures.
 
 ---
 
@@ -431,8 +387,6 @@ Never commit keys, passwords, tokens, or identifiable student data.
 ---
 
 ## Privacy and Responsible AI
-
-ATHAR is designed around privacy, traceability, and responsible AI principles.
 
 - **Pseudonymization:** Agents use case identifiers rather than student names.
 - **Identity separation:** Student identity is isolated from agent-facing case data.
@@ -460,4 +414,29 @@ ATHAR is designed around privacy, traceability, and responsible AI principles.
 - Integration of the screening model, agents, backend, and user interface.
 - Operational deployment and evaluation on real, appropriately governed data.
 
-*Update this section as integration progresses. Claim a feature is implemented only when it is present
+Update this section as integration progresses. Claim a feature is implemented only when it is present in the repository and verified through a test or working demo.
+
+---
+
+## Team
+
+ATHAR is developed by a team of six for **Hackathon Dauphine Tunis 2026 — AI for Inclusion**.
+
+| Team Member | Responsibility |
+|---|---|
+| Ines Kalia (M1) | Machine Learning Screening Model + Agent 1 — Situation Analyzer & Survey Generator |
+| Amen Allah Salem (M2) | Agent 2 — Cause Identification |
+| Roua Ben Fraj (M3) | Agent 3 — Support Planner + Agent 4 — Expert & Resource Matcher |
+| Moetez Ghouma (M4) | Agent 5 — Follow-up Evaluator + AI Workflow Orchestration |
+| Hiba Ghozzi (M5) | Frontend Development and User Interface |
+| Nouha Trabelsi (M6) | Backend Integration and Coordination of Backend Components |
+
+---
+
+## Disclaimer
+
+ATHAR is a decision-support prototype for authorized educational and support professionals. It is not a diagnostic tool, does not replace professional judgment, and must not be used as the sole basis for decisions affecting a student's education, rights, or access to services.
+
+---
+
+**ATHAR — A child should not disappear from the system before the system notices they need support.**
