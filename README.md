@@ -1,6 +1,7 @@
 ATHAR — AI-Powered Early Support Intelligence System
 Hackathon Dauphine Tunis 2026 · AI for Inclusion · EY × UNDP
 
+
 ATHAR is an early-support intelligence system designed to help schools detect possible signs of disengagement, investigate support needs, coordinate personalized interventions, and monitor progress. It supports qualified professionals; it does not diagnose students or make sensitive decisions autonomously.
 Table of Contents
 - Overview
@@ -21,12 +22,19 @@ Table of Contents
 - Prototype Scope
 - Team
 - Disclaimer
+
+
+
 Overview
 ATHAR combines Machine Learning screening, specialized AI agents, resource matching, deterministic validation, human approval checkpoints, and case management in a traceable workflow.
 
 Core principle: AI identifies potential support needs and proposes actions. Authorized people remain responsible for sensitive recommendations and decisions.
+
+
 Problem
 A student may gradually disengage from school due to repeated absences, declining academic performance, learning difficulties, accessibility barriers, transportation issues, or social challenges. These signals can be fragmented across school records, teachers, families, and support staff.
+
+
 
 ATHAR addresses the challenge:
 How can fragmented educational signals be transformed into explainable, personalized, and human-supervised support?
@@ -62,6 +70,8 @@ flowchart TD
     R -->|Adapt| K
     R -->|New signal| D
     B -->|Invalid data| S["Reject / Audit Event"]
+
+
 ```
 AI Components
 Component	Responsibility	Output
@@ -144,6 +154,7 @@ Auditability	Append-only audit log
 Tests	Python test scripts and backend tests
 
 
+
 Getting Started
 Prerequisites
 - Git
@@ -188,6 +199,8 @@ API docs (default local server):
 - Swagger UI: http://127.0.0.1:8000/docs
 - ReDoc: http://127.0.0.1:8000/redoc
   Confirm the backend's dependency filename and environment configuration from the backend directory before setting up a clean machine.
+
+  
 Tests
 Agent tests from repository root:
 python agent3_support_planner/test_schemas.py
@@ -224,6 +237,9 @@ Architecture / integration scope
 - Integration of the screening model, agents, backend, and user interface.
 - Operational deployment and evaluation on real, appropriately governed data.
   Update this section as integration progresses. Claim a feature is implemented only when it is present in the repository and verified through a test or working demo.
+
+
+  
 Team
 ATHAR is developed by a team of six for Hackathon Dauphine Tunis 2026 — AI for Inclusion.
 Team member	Responsibility
@@ -235,6 +251,11 @@ Hiba Ghozzi (M5)	Frontend development and user interface
 Nouha Trabelsi (M6)	Backend integration and coordination of backend components
 
 
+
+
+
 Disclaimer
 ATHAR is a decision-support prototype for authorized educational and support professionals. It is not a diagnostic tool, does not replace professional judgment, and must not be used as the sole basis for decisions affecting a student's education, rights, or access to services.
+
+
 ATHAR — A child should not disappear from the system before the system notices they need support.
